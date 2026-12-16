@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านค้ากองสุขฟาร์ม & พิกัดของดีคัดพิเศษ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0d12; --surface:#131722; --border:rgba(255,255,255,0.09); --text:#f3f4f6; --muted:#9ca3af; --gold:#f5b700; --emerald:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Prompt','Sarabun',sans-serif; padding-bottom:44px; }
+    .wrap { max-width:760px; margin:0 auto; padding:18px 16px; display:flex; flex-direction:column; gap:14px; }
+    h1 { font-size:22px; font-weight:800; color:var(--gold); }
+    .sub { font-size:13px; color:var(--muted); margin-top:4px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { background:var(--surface); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .chip.active { background:rgba(245,183,0,0.16); border-color:rgba(245,183,0,0.55); color:#fde68a; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:15px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .code { display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:rgba(16,185,129,0.14); color:#34d399; }
+    .title { font-size:16px; font-weight:700; color:#fff; }
+    .desc { font-size:13px; color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; }
+    .btn-green { background:var(--emerald); color:#042116; }
+    .btn-gold { background:var(--gold); color:#0b0d12; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div>
+      <h1>🛒 ร้านค้ากองสุขฟาร์ม &amp; พิกัดของดี</h1>
+      <p class="sub">สั่งเห็ดหลินจือส่งตรงจากฟาร์มคำกอง หรือกดดูพิกัดสินค้าเกษตร-สุขภาพ-เสริมดวงที่คัดไว้ให้แล้ว</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all" type="button">ทั้งหมด</button>
+      <button class="chip" data-cat="kongsuk_farm" type="button">🍄 สินค้าฟาร์มคำกอง</button>
+      <button class="chip" data-cat="agri_solar" type="button">☀️ เกษตร-โซลาร์</button>
+      <button class="chip" data-cat="health" type="button">🍵 สุขภาพ</button>
+      <button class="chip" data-cat="lucky" type="button">🔮 สายมู/เสริมดวง</button>
+    </div>
+    <div id="list">กำลังโหลดรายการสินค้า...</div>
+  </main>
+
+  <script>
+    let all = [], cat = 'all';
+    function render() {
+      const box = document.getElementById('list');
+      box.innerHTML = '';
+      const arr = cat === 'all' ? all : all.filter(x => x.category === cat);
+      arr.forEach(it => {
+        const hasUrl = Boolean((it.affiliate_url || '').trim());
+        const href = hasUrl ? it.affiliate_url : 'https://line.me/R/ti/p/@val8437d';
+        const isFarm = it.category === 'kongsuk_farm';
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div><span class="code">${it.code} • ${it.price_range}</span></div>
+          <div class="title">${it.title}</div>
+          <div class="desc">${it.product_name}</div>
+          <a class="btn ${isFarm ? 'btn-green' : 'btn-gold'}" href="${href}" target="_blank" rel="noopener noreferrer">
+            ${isFarm ? '🍄 สั่งตรงจากฟาร์มทาง LINE @val8437d' : (hasUrl ? '🛒 กดดูพิกัดสินค้า (' + it.code + ')' : '💬 ทัก LINE @val8437d พิมพ์ ' + it.code)}
+          </a>
+        `;
+        box.appendChild(el);
+      });
+    }
+    document.querySelectorAll('#filters .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#filters .chip').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        cat = b.dataset.cat;
+        render();
+      });
+    });
+    fetch('./affiliate_catalog.json').then(r => r.json()).then(d => { all = d; render(); });
+  </script>
+  <script src="./kongsuk-ecosystem.js" data-app="shop" data-mode="public"></script>
+</body>
+</html>

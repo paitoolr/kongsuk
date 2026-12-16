@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>กองสุข 90s FM — สถานีเพลงยุค 90 ตลอด 24 ชม. ไม่มีโฆษณา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chassis: #14161b;
+    --faceplate: #22262e;
+    --faceplate-hi: #2d333e;
+    --glass: #090d0b;
+    --amber: #f5a623;
+    --mint: #38e8b0;
+    --ivory: #efe6d0;
+    --ink: #1a1c20;
+    --live-red: #e53935;
+    --muted: #98a2b3;
+    --border-dark: rgba(0, 0, 0, 0.55);
+    --border-light: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse at 50% 0%, #242933 0%, #101217 65%, #090a0d 100%);
+    color: #f2f4f7;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+  }
+
+  body.live-mode {
+    padding: 0;
+    background: #0a0c10;
+  }
+
+  /* 📻 ตัวเครื่อง Hi-Fi ยุค 90 แบบอะลูมิเนียมขัด */
+  .receiver {
+    width: 100%;
+    max-width: 440px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, var(--faceplate-hi) 0%, var(--faceplate) 40%, var(--chassis) 100%);
+    border-radius: 22px;
+    border: 1px solid var(--border-light);
+    box-shadow:
+      0 26px 70px rgba(0,0,0,0.72),
+      inset 0 1px 0 rgba(255,255,255,0.14),
+      inset 0 -2px 0 rgba(0,0,0,0.6);
+    padding: 18px 18px 20px;
+    position: relative;
+  }
+
+  body.live-mode .receiver {
+    max-width: 430px;
+    min-height: 100dvh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 20px 150px; /* เผื่อ Safe Zone แชท TikTok LIVE ด้านล่าง */
+  }
+
+  /* แถบบน: ชื่อสถานี + ไฟ LIVE + ปุ่มโหมดไลฟ์ */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live-led {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #522020;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    transition: all 0.25s ease;
+  }
+
+  .receiver.playing .live-led {
+    background: var(--live-red);
+    box-shadow: 0 0 12px var(--live-red), 0 0 4px #ff8a80;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #fff;
+  }
+
+  .brand span {
+    display: block;
+    font-size: 11px;
+    color: var(--amber);
+    font-weight: 600;
+    margin-top: -2px;
+  }
+
+  .mode-btn {
+    background: #171a20;
+    color: #e4e7ec;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .mode-btn:active { transform: translateY(1px); }
+
+  /* 📼 หน้าต่างตลับเทปคาสเซ็ตต์ (Hero Centerpiece) */
+  .deck-window {
+    background: #0d0f13;
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid #090b0e;
+    box-shadow:
+      inset 0 6px 18px rgba(0,0,0,0.85),
+      0 1px 0 rgba(255,255,255,0.1);
+    margin-bottom: 14px;
+  }
+
+  .cassette-shell {
+    background: linear-gradient(145deg, #272b34 0%, #17191f 100%);
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.09);
+    position: relative;
+  }
+
+  .cassette-label {
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 21px,
+        rgba(26, 28, 32, 0.08) 21px,
+        rgba(26, 28, 32, 0.08) 22px
+      ),
+      var(--ivory);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 10px 12px 12px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+  }
+
+  .label-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    border-bottom: 2px solid #c9472c;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  .label-head .side-badge {
+    background: #1a1c20;
+    color: var(--ivory);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  .tape-slot {
+    background: #121418;
+    border-radius: 999px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.9);
+  }
+
+  .reel {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #efe6d0 0 24%, #1f232b 25% 42%, #d49424 43% 48%, #2a2f3a 49% 100%);
+    border: 3px dashed rgba(239, 230, 208, 0.85);
+    flex-shrink: 0;
+  }
+
+  .receiver.playing .reel {
+    animation: spin 3.2s linear infinite;
+  }
+  .receiver.playing .reel.right {
+    animation-duration: 2.6s;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .tape-bridge {
+    flex: 1;
+    height: 22px;
+    background: linear-gradient(90deg, #2f241c 0%, #4b382a 50%, #2f241c 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .cassette-meta {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* 📺 จอ VFD เรืองแสงสีส้มอำพัน-เขียวมิ้นต์ยุค 90 */
+  .vfd-screen {
+    background: var(--glass);
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 2px solid #060807;
+    box-shadow:
+      inset 0 4px 16px rgba(0,0,0,0.95),
+      0 1px 0 rgba(255,255,255,0.08);
+    margin-bottom: 14px;
+  }
+
+  .vfd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .freq-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--mint);
+    text-shadow: 0 0 12px rgba(56, 232, 176, 0.45);
+    letter-spacing: -0.5px;
+  }
+
+  .freq-readout small {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(56, 232, 176, 0.75);
+    margin-left: 3px;
+  }
+
+  .clock-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--amber);
+    text-shadow: 0 0 8px rgba(245, 166, 35, 0.4);
+  }
+
+  #spectrum {
+    width: 100%;
+    height: 76px;
+    display: block;
+    border-radius: 6px;
+    background: rgba(56, 232, 176, 0.03);
+    margin-bottom: 10px;
+  }
+
+  .now-playing-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(56, 232, 176, 0.14);
+    padding-top: 8px;
+  }
+
+  .track-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .track-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--amber);
+    text-shadow: 0 0 10px rgba(245, 166, 35, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-sub {
+    font-size: 12px;
+    color: #9bb5aa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .elapsed {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--mint);
+    flex-shrink: 0;
+  }
+
+  /* 🎛️ ปุ่มเลือกคลื่น FM 4 ช่องแบบปุ่มกดจริง */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .preset-btn {
+    background: linear-gradient(180deg, #2b303b 0%, #1c2028 100%);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-bottom: 3px solid #0e1015;
+    border-radius: 10px;
+    padding: 10px 11px;
+    text-align: left;
+    color: #e4e7ec;
+    font-family: inherit;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s ease;
+  }
+
+  .preset-btn:active {
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+  }
+
+  .preset-btn .led {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3b4252;
+  }
+
+  .preset-btn.active {
+    border-color: rgba(245, 166, 35, 0.55);
+    background: linear-gradient(180deg, #322c24 0%, #1f1c18 100%);
+  }
+
+  .preset-btn.active .led {
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+
+  .preset-freq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+
+  .preset-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+    color: #fff;
+  }
+
+  /* ▶️ แผงควบคุมหลัก */
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .play-btn {
+    flex: 1.5;
+    background: linear-gradient(180deg, #f7b844 0%, #d98614 100%);
+    color: #16120c;
+    border: none;
+    border-bottom: 3px solid #8f5608;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .play-btn:active { transform: translateY(1px); }
+
+  .sec-btn {
+    flex: 1;
+    background: #1a1e26;
+    color: #e4e7ec;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 3px solid #0d0f14;
+    border-radius: 12px;
+    padding: 13px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sec-btn:active { transform: translateY(1px); }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(0,0,0,0.28);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+
+  .mp3-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(56, 232, 176, 0.06);
+    border: 1px dashed rgba(56, 232, 176, 0.3);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #c9ece0;
+  }
+
+  .mp3-btn {
+    background: var(--mint);
+    color: #081c15;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .live-footer {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #d0d5dd;
+  }
+
+  body.live-mode .presets,
+  body.live-mode .controls,
+  body.live-mode .slider-row,
+  body.live-mode .mp3-bar {
+    display: none;
+  }
+
+  body.live-mode .live-footer {
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <main class="receiver" id="receiver">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="live-led" id="liveLed" aria-hidden="true"></span>
+        <div>
+          <h1>กองสุข 90s FM</h1>
+          <span>เปิดฟังตลอด 24 ชม. • ไม่มีโฆษณาคั่น</span>
+        </div>
+      </div>
+      <button class="mode-btn" id="liveModeBtn" type="button">โหมดไลฟ์ TikTok</button>
+    </header>
+
+    <section class="deck-window" aria-label="ตลับเทปคาสเซ็ตต์">
+      <div class="cassette-shell">
+        <div class="cassette-label">
+          <div class="label-head">
+            <span id="cassetteTitle">90s Retro Classics • ไม่มีโฆษณา</span>
+            <span class="side-badge">SIDE A</span>
+          </div>
+          <div class="tape-slot">
+            <div class="reel left"></div>
+            <div class="tape-bridge" id="tapeStatus">STANDBY</div>
+            <div class="reel right"></div>
+          </div>
+        </div>
+        <div class="cassette-meta">
+          <span>HI-FI STEREO 44.1kHz</span>
+          <span id="modeBadge">SYNTH 90s ENGINE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="vfd-screen" aria-label="หน้าปัดคลื่นวิทยุ">
+      <div class="vfd-top">
+        <div class="freq-readout"><span id="freqVal">90.5</span><small>MHz</small></div>
+        <div class="clock-readout" id="clockVal">00:00:00</div>
+      </div>
+      <canvas id="spectrum" width="380" height="76"></canvas>
+      <div class="now-playing-row">
+        <div class="track-info">
+          <div class="track-title" id="trackTitle">กดปุ่ม "เปิดสถานี" เพื่อเริ่มเล่นเพลงยุค 90</div>
+          <div class="track-sub" id="trackSub">คลื่น 90.5 ยุค 90 โรแมนติก • ปลอดลิขสิทธิ์ 100%</div>
+        </div>
+        <div class="elapsed" id="elapsedVal">00:00</div>
+      </div>
+    </section>
+
+    <section class="presets" aria-label="เลือกคลื่นความถี่">
+      <button class="preset-btn active" data-ch="0" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">90.5 FM</div>
+        <div class="preset-name">ยุค 90 โรแมนติก</div>
+      </button>
+      <button class="preset-btn" data-ch="1" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">94.0 FM</div>
+        <div class="preset-name">ซิตี้ป๊อป 90s กลางคืน</div>
+      </button>
+      <button class="preset-btn" data-ch="2" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">98.5 FM</div>
+        <div class="preset-name">คาเฟ่เทปคาสเซ็ตต์</div>
+      </button>
+      <button class="preset-btn" data-ch="3" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">102.5 FM</div>
+        <div class="preset-name">คลังเพลง MP3 ของพี่</div>
+      </button>
+    </section>
+
+    <section class="controls">
+      <button class="play-btn" id="playBtn" type="button">▶ เปิดสถานี 24 ชม.</button>
+      <button class="sec-btn" id="nextBtn" type="button">⏭ เพลงถัดไป</button>
+    </section>
+
+    <section class="slider-row">
+      <span>🔊 เสียง</span>
+      <input id="volSlider" type="range" min="0" max="100" value="78">
+      <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+        <input id="vinylToggle" type="checkbox" checked> เสียงเทปอุ่นๆ
+      </label>
+    </section>
+
+    <section class="mp3-bar">
+      <span id="mp3Status">เพิ่มไฟล์ .mp3 จากเครื่องเพื่อเล่นวนช่อง 102.5</span>
+      <button class="mp3-btn" id="mp3PickBtn" type="button">+ เลือก MP3</button>
+      <input id="mp3Input" type="file" accept="audio/*" multiple hidden>
+    </section>
+
+    <div class="live-footer">
+      📻 ฟังเพลินต่อเนื่อง 24 ชม. ไม่มีโฆษณา • แตะปุ่มมุมขวาบนเพื่อออกจากโหมดไลฟ์
+    </div>
+  </main>
+
+<script>
+(() => {
+  // 🎛️ ช่องสถานี 4 สไตล์ยุค 90 (ปลอดลิขสิทธิ์ 100% + เล่น MP3 ในเครื่อง)
+  const STATIONS = [
+    {
+      freq: '90.5',
+      name: 'ยุค 90 โรแมนติก',
+      cassette: '90s Slow Jam & Rhodes • 90.5 FM',
+      bpm: 78,
+      wave: 'triangle',
+      songs: [
+        { title: 'คืนฝนพรำ พ.ศ. 2538 (Warm Rhodes 90s)', chords: [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[174.61,220.00,261.63,329.63],[196.00,246.94,293.66,349.23]] },
+        { title: 'จดหมายรักในตลับเทป (Cassette Ballad)', chords: [[293.66,349.23,440.00,523.25],[196.00,246.94,293.66,392.00],[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,440.00]] },
+        { title: 'แสงไฟสยามยุค 90 (Electric Piano Chill)', chords: [[174.61,220.00,261.63,329.63],[164.81,196.00,246.94,293.66],[146.83,174.61,220.00,261.63],[196.00,246.94,329.63,392.00]] }
+      ]
+    },
+    {
+      freq: '94.0',
+      name: 'ซิตี้ป๊อป 90s กลางคืน',
+      cassette: '90s Midnight City-Pop • 94.0 FM',
+      bpm: 102,
+      wave: 'sawtooth',
+      songs: [
+        { title: 'ขับรถชมเมือง 1994 (Midnight Synth)', chords: [[233.08,293.66,349.23,440.00],[261.63,311.13,392.00,466.16],[196.00,233.08,293.66,349.23],[174.61,220.00,261.63,349.23]] },
+        { title: 'นีออนทางด่วน (Retro Tokyo-Bangkok)', chords: [[261.63,329.63,392.00,493.88],[246.94,293.66,369.99,440.00],[220.00,261.63,329.63,392.00],[196.00,246.94,293.66,392.00]] },
+        { title: 'คลื่นวิทยุเที่ยงคืน (Analog Groove 90s)', chords: [[196.00,246.94,293.66,369.99],[164.81,196.00,246.94,329.63],[220.00,261.63,329.63,392.00],[293.66,369.99,440.00,523.25]] }
+      ]
+    },
+    {
+      freq: '98.5',
+      name: 'คาเฟ่เทปคาสเซ็ตต์',
+      cassette: 'Lo-Fi Tape Study & Farm • 98.5 FM',
+      bpm: 72,
+      wave: 'sine',
+      songs: [
+        { title: 'กาแฟดริปยามเช้า กองสุขฟาร์ม (Tape Lo-Fi)', chords: [[220.00,261.63,329.63,392.00],[174.61,220.00,261.63,329.63],[261.63,329.63,392.00,493.88],[196.00,246.94,293.66,392.00]] },
+        { title: 'ลมเย็นกลางทุ่งสระบุรี (90s Ambient)', chords: [[174.61,220.00,261.63,329.63],[261.63,329.63,392.00,493.88],[146.83,174.61,220.00,261.63],[220.00,261.63,329.63,392.00]] },
+        { title: 'หน้าม้วนเทป C-90 (Warm Vinyl Chill)', chords: [[246.94,293.66,369.99,440.00],[196.00,246.94,293.66,369.99],[164.81,196.00,246.94,293.66],[220.00,277.18,329.63,392.00]] }
+      ]
+    },
+    {
+      freq: '102.5',
+      name: 'คลังเพลง MP3 ของพี่',
+      cassette: 'Custom MP3 Playlist • 102.5 FM',
+      bpm: 90,
+      wave: 'triangle',
+      songs: []
+    }
+  ];
+
+  let currentCh = 0;
+  let currentSongIdx = 0;
+  let isPlaying = false;
+  let audioCtx = null;
+  let masterGain = null;
+  let analyser = null;
+  let vinylGain = null;
+  let stepTimer = null;
+  let songStartTs = 0;
+  let stepCount = 0;
+
+  // MP3 Deck state
+  const mp3Files = [];
+  let mp3Audio = null;
+  let mp3SourceNode = null;
+
+  // DOM refs
+  const receiver = document.getElementById('receiver');
+  const freqVal = document.getElementById('freqVal');
+  const clockVal = document.getElementById('clockVal');
+  const cassetteTitle = document.getElementById('cassetteTitle');
+  const tapeStatus = document.getElementById('tapeStatus');
+  const modeBadge = document.getElementById('modeBadge');
+  const trackTitle = document.getElementById('trackTitle');
+  const trackSub = document.getElementById('trackSub');
+  const elapsedVal = document.getElementById('elapsedVal');
+  const playBtn = document.getElementById('playBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const volSlider = document.getElementById('volSlider');
+  const vinylToggle = document.getElementById('vinylToggle');
+  const mp3PickBtn = document.getElementById('mp3PickBtn');
+  const mp3Input = document.getElementById('mp3Input');
+  const mp3Status = document.getElementById('mp3Status');
+  const liveModeBtn = document.getElementById('liveModeBtn');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+  const canvas = document.getElementById('spectrum');
+  const ctx2d = canvas.getContext('2d');
+
+  function initAudio() {
+    if (audioCtx) return;
+    const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContextCls();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = (volSlider.value / 100) * 0.7;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.82;
+
+    masterGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+    // เสียงเทป/ไวนิลอุ่นๆ เบาๆ สไตล์ยุค 90
+    const bufSize = audioCtx.sampleRate * 2;
+    const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const out = noiseBuf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      out[i] = (Math.random() * 2 - 1) * (Math.random() > 0.996 ? 0.25 : 0.018);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuf;
+    noise.loop = true;
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'bandpass';
+    lp.frequency.value = 1800;
+    vinylGain = audioCtx.createGain();
+    vinylGain.gain.value = vinylToggle.checked ? 0.16 : 0;
+    noise.connect(lp);
+    lp.connect(vinylGain);
+    vinylGain.connect(masterGain);
+    noise.start();
+  }
+
+  function playNote(freq, startTime, duration, waveType, gainPeak) {
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+
+    osc.type = waveType;
+    osc2.type = 'sine';
+    osc.frequency.setValueAtTime(freq, startTime);
+    osc2.frequency.setValueAtTime(freq * 1.003, startTime); // warm chorus detune
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(waveType === 'sawtooth' ? 1400 : 1900, startTime);
+    filter.frequency.exponentialRampToValueAtTime(520, startTime + duration);
+
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(gainPeak, startTime + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(filter);
+    osc2.connect(filter);
+    filter.connect(g);
+    g.connect(masterGain);
+
+    osc.start(startTime);
+    osc2.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+    osc2.stop(startTime + duration + 0.05);
+  }
+
+  function playKick(t) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.frequency.setValueAtTime(115, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + 0.24);
+  }
+
+  function playHat(t, amp) {
+    const len = Math.floor(audioCtx.sampleRate * 0.04);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 6500;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(amp, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(masterGain);
+    src.start(t);
+  }
+
+  function stopPlaybackLoops() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+    if (mp3Audio) {
+      mp3Audio.pause();
+    }
+  }
+
+  function startSynthStation() {
+    stopPlaybackLoops();
+    const st = STATIONS[currentCh];
+    const song = st.songs[currentSongIdx % st.songs.length];
+    const beatMs = (60 / st.bpm) * 1000;
+    stepCount = 0;
+    songStartTs = Date.now();
+
+    trackTitle.textContent = `🎵 ${song.title}`;
+    trackSub.textContent = `คลื่น ${st.freq} FM • ${st.name} • ไม่มีโฆษณาคั่น`;
+    modeBadge.textContent = '90s SYNTH 24/7';
+    updateMediaSession(song.title, `${st.freq} FM — กองสุข 90s FM`);
+
+    const tick = () => {
+      if (!isPlaying || currentCh === 3) return;
+      const now = audioCtx.currentTime;
+      const chordIdx = Math.floor(stepCount / 8) % song.chords.length;
+      const chord = song.chords[chordIdx];
+      const pos = stepCount % 8;
+
+      if (pos === 0) {
+        // เล่นคอร์ด Rhodes/Synth อุ่นๆ + เบส
+        chord.forEach((f, idx) => playNote(f, now + idx * 0.035, (beatMs / 1000) * 3.8, st.wave, 0.085));
+        playNote(chord[0] / 2, now, (beatMs / 1000) * 3.6, 'sine', 0.18);
+      }
+      // เมโลดี้นุ่มๆ สุ่มจากโน้ตในคอร์ดแบบไม่ซ้ำเดิม
+      if (pos === 2 || pos === 5 || (pos === 7 && Math.random() > 0.45)) {
+        const note = chord[Math.floor(Math.random() * chord.length)] * 2;
+        playNote(note, now, (beatMs / 1000) * 1.4, 'sine', 0.065);
+      }
+      // จังหวะกลองเบาๆ ยุค 90
+      if (pos === 0 || pos === 4) playKick(now);
+      if (pos % 2 === 1) playHat(now, 0.035);
+
+      stepCount++;
+      // เปลี่ยนเพลงอัตโนมัติทุก ~90 วินาที
+      if (Date.now() - songStartTs >= 90000) {
+        currentSongIdx = (currentSongIdx + 1) % st.songs.length;
+        startSynthStation();
+      }
+    };
+
+    tick();
+    stepTimer = setInterval(tick, beatMs / 2);
+  }
+
+  function startMp3Station() {
+    stopPlaybackLoops();
+    if (mp3Files.length === 0) {
+      trackTitle.textContent = 'ยังไม่มีไฟล์เพลง MP3 ในช่อง 102.5';
+      trackSub.textContent = 'กดปุ่ม "+ เลือก MP3" ด้านล่าง หรือเลือกคลื่น 90.5 / 94.0 / 98.5 เพื่อฟังทันที';
+      modeBadge.textContent = 'WAITING MP3';
+      return;
+    }
+    if (!mp3Audio) {
+      mp3Audio = new Audio();
+      mp3Audio.crossOrigin = 'anonymous';
+      mp3SourceNode = audioCtx.createMediaElementSource(mp3Audio);
+      mp3SourceNode.connect(masterGain);
+      mp3Audio.addEventListener('ended', () => {
+        currentSongIdx = (currentSongIdx + 1) % mp3Files.length;
+        startMp3Station();
+      });
+    }
+    const file = mp3Files[currentSongIdx % mp3Files.length];
+    const cleanName = file.name.replace(/\.[^.]+$/, '');
+    if (mp3Audio.dataset.blobUrl) URL.revokeObjectURL(mp3Audio.dataset.blobUrl);
+    const blobUrl = URL.createObjectURL(file);
+    mp3Audio.dataset.blobUrl = blobUrl;
+    mp3Audio.src = blobUrl;
+    mp3Audio.play().catch(() => {});
+    songStartTs = Date.now();
+    trackTitle.textContent = `🎵 ${cleanName}`;
+    trackSub.textContent = `คลื่น 102.5 FM • คลังเพลง MP3 (${(currentSongIdx % mp3Files.length) + 1}/${mp3Files.length})`;
+    modeBadge.textContent = 'LOCAL MP3 24/7';
+    updateMediaSession(cleanName, '102.5 FM — กองสุข 90s FM');
+  }
+
+  function updateMediaSession(title, artist) {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: 'กองสุข 90s FM' });
+    }
+  }
+
+  function selectChannel(idx) {
+    currentCh = idx;
+    currentSongIdx = 0;
+    const st = STATIONS[idx];
+    freqVal.textContent = st.freq;
+    cassetteTitle.textContent = st.cassette;
+    presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.ch) === idx));
+    if (isPlaying) {
+      if (idx === 3) startMp3Station();
+      else startSynthStation();
+    } else {
+      trackSub.textContent = `คลื่น ${st.freq} FM • ${st.name} • พร้อมเปิดเล่น`;
+    }
+  }
+
+  async function togglePlay() {
+    initAudio();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    isPlaying = !isPlaying;
+    receiver.classList.toggle('playing', isPlaying);
+    if (isPlaying) {
+      playBtn.textContent = '⏸ พักสถานี';
+      tapeStatus.textContent = 'PLAYING';
+      if (currentCh === 3) startMp3Station();
+      else startSynthStation();
+    } else {
+      playBtn.textContent = '▶ เปิดสถานี 24 ชม.';
+      tapeStatus.textContent = 'PAUSED';
+      stopPlaybackLoops();
+    }
+  }
+
+  function nextTrack() {
+    if (currentCh === 3) {
+      if (mp3Files.length > 0) currentSongIdx = (currentSongIdx + 1) % mp3Files.length;
+      if (isPlaying) startMp3Station();
+    } else {
+      currentSongIdx = (currentSongIdx + 1) % STATIONS[currentCh].songs.length;
+      if (isPlaying) startSynthStation();
+    }
+  }
+
+  // วาดคลื่นเสียง VFD แบบเรียลไทม์ 24 แท่ง
+  function drawSpectrum() {
+    requestAnimationFrame(drawSpectrum);
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx2d.clearRect(0, 0, w, h);
+
+    const bars = 24;
+    const gap = 4;
+    const bw = (w - gap * (bars - 1)) / bars;
+    let data = new Uint8Array(bars);
+    if (analyser && isPlaying) {
+      const freqBuf = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(freqBuf);
+      for (let i = 0; i < bars; i++) data[i] = freqBuf[i] || 0;
+    }
+
+    for (let i = 0; i < bars; i++) {
+      const val = isPlaying ? Math.max(8, (data[i] / 255) * (h - 6)) : 4;
+      const segs = Math.ceil(val / 6);
+      for (let s = 0; s < segs; s++) {
+        const y = h - (s + 1) * 6;
+        ctx2d.fillStyle = s > 9 ? '#e53935' : (s > 6 ? '#f5a623' : '#38e8b0');
+        ctx2d.fillRect(i * (bw + gap), y, bw, 4);
+      }
+    }
+  }
+
+  // นาฬิกาสด + ตัวนับเวลาเพลง
+  setInterval(() => {
+    const now = new Date();
+    clockVal.textContent = now.toTimeString().slice(0, 8);
+    if (isPlaying && songStartTs > 0) {
+      const sec = Math.floor((Date.now() - songStartTs) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      elapsedVal.textContent = `${mm}:${ss}`;
+    }
+  }, 500);
+
+  // Event listeners
+  presetBtns.forEach(btn => btn.addEventListener('click', () => selectChannel(Number(btn.dataset.ch))));
+  playBtn.addEventListener('click', togglePlay);
+  nextBtn.addEventListener('click', nextTrack);
+  volSlider.addEventListener('input', () => {
+    if (masterGain) masterGain.gain.value = (volSlider.value / 100) * 0.7;
+  });
+  vinylToggle.addEventListener('change', () => {
+    if (vinylGain) vinylGain.gain.value = vinylToggle.checked ? 0.16 : 0;
+  });
+  mp3PickBtn.addEventListener('click', () => mp3Input.click());
+  mp3Input.addEventListener('change', (e) => {
+    const picked = Array.from(e.target.files || []);
+    if (!picked.length) return;
+    mp3Files.push(...picked);
+    mp3Status.textContent = `โหลดเพลงแล้ว ${mp3Files.length} เพลง (ช่อง 102.5 FM)`;
+    selectChannel(3);
+    if (!isPlaying) togglePlay();
+  });
+  liveModeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('live-mode');
+    liveModeBtn.textContent = on ? 'ออกจากโหมดไลฟ์' : 'โหมดไลฟ์ TikTok';
+  });
+
+  drawSpectrum();
+})();
+</script>
+<script src="./kongsuk-ecosystem.js" data-app="radio" data-mode="public"></script>
+</body>
+</html>
