@@ -10,6 +10,7 @@
     ? [
         { id: 'home', href: './index.html', label: '🏠 กองสุขหน้าหลัก' },
         { id: 'shop', href: './shop.html', label: '🛒 ร้านค้าฟาร์ม & พิกัด' },
+        { id: 'ea', href: './ea.html', label: '📈 ซอฟต์แวร์ EA' },
         { id: 'radio', href: './radio90s.html', label: '📻 วิทยุ 90s FM' },
         { id: 'horoscope', href: './horoscope.html', label: '🔮 ดูดวงฟรี' },
         { id: 'lottery', href: './lottery.html', label: '🎟️ เลขเด็ด' },
@@ -18,6 +19,7 @@
     : [
         { id: 'dashboard', href: '/', label: '🏠 ศูนย์บัญชาการ' },
         { id: 'affiliate', href: '/affiliate.html', label: '🛒 ทำเงิน' },
+        { id: 'studio', href: '/gemini_studio.html', label: '✨ Gemini Studio' },
         { id: 'radio', href: '/radio90s.html', label: '📻 90s FM' },
         { id: 'horoscope', href: '/horoscope.html', label: '🔮 ดูดวง' },
         { id: 'lottery', href: '/lottery.html', label: '🎟️ เลขเด็ด' },

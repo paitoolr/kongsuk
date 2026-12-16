@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kongsuk EA Suite — ซอฟต์แวร์เครื่องมือช่วยเทรด MT5 พร้อมผลทดสอบจริง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0d12; --surface:#131722; --surface-2:#191f2e; --border:rgba(255,255,255,0.09); --text:#f3f4f6; --muted:#9ca3af; --gold:#f5b700; --emerald:#10b981; --red:#f87171; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Prompt','Sarabun',sans-serif; line-height:1.55; padding-bottom:50px; }
+    .wrap { max-width:860px; margin:0 auto; padding:18px 16px; display:flex; flex-direction:column; gap:16px; }
+    .hero { background:linear-gradient(145deg, rgba(245,183,0,0.12), rgba(16,185,129,0.07)); border:1px solid rgba(245,183,0,0.3); border-radius:18px; padding:22px 18px; }
+    .badge { display:inline-block; background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.35); border-radius:999px; padding:4px 12px; font-size:12px; font-weight:700; margin-bottom:8px; }
+    h1 { font-size:24px; font-weight:800; color:#fff; margin-bottom:8px; }
+    h2 { font-size:17px; font-weight:700; color:#fde68a; margin-bottom:10px; }
+    .sub { font-size:14px; color:#d1d5db; margin-bottom:14px; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 18px; border-radius:12px; font-weight:700; font-size:14px; text-decoration:none; }
+    .btn-green { background:var(--emerald); color:#042116; }
+    .btn-gold { background:var(--gold); color:#0b0d12; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    th { color:var(--muted); font-weight:600; font-size:12px; }
+    .pos { color:#34d399; font-weight:700; font-family:'JetBrains Mono',monospace; }
+    .neg { color:var(--red); font-weight:600; font-family:'JetBrains Mono',monospace; }
+    .cards { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media(min-width:640px){ .cards { grid-template-columns:repeat(2,1fr); } }
+    .ea-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .ea-name { font-weight:700; color:#fff; font-size:15px; }
+    .ea-meta { font-size:12px; color:var(--gold); margin:4px 0 6px; font-weight:600; }
+    .ea-desc { font-size:13px; color:#d1d5db; }
+    .disclaimer { background:rgba(248,113,113,0.08); border:1px solid rgba(248,113,113,0.3); border-radius:12px; padding:14px; font-size:12.5px; color:#fecaca; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">📈 ซอฟต์แวร์ MT5 พร้อมใช้ (ซื้อขาด ไม่มีรายเดือน)</span>
+      <h1>Kongsuk EA Suite — ชุดบอทเทรด MT5 คัด 5 ตัว</h1>
+      <p class="sub">เราไม่หลอกว่า EA ตัวเดียวชนะทุกตลาด — แต่คัดแยก 4 กลยุทธ์ตามนิสัยคู่เงินจริง (ทองคำ GOLD vs EURUSD) พร้อมแถม AstroTradingEA v2 (โหราศาสตร์ 3 ระบบ) และคู่มือตั้งค่าครบชุด</p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener noreferrer">💬 สั่งซื้อ / สอบถาม LINE @val8437d (พิมพ์ EA01)</a>
+        <a class="btn btn-gold" href="./shop.html">🛒 ดูสินค้าอื่นๆ ของกองสุข</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>📊 ตารางผลทดสอบข้อมูลราคาตลาดจริง (โปร่งใส โชว์ทั้งบวกและลบ)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">ทดสอบบนข้อมูลแท่งเทียนราคาตลาดจริง Yahoo Finance (GOLD H1 1,140 แท่ง, EURUSD H1 1,407 แท่ง, GOLD D1 ย้อนหลัง 2 ปี 503 แท่ง ถึง 16 ธ.ค. 2026 | ทุนจำลอง $10,000 | Risk 1%/ไม้ | RR 1:2 | หักสเปรด)</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ชื่อ EA (ไฟล์ .ex5)</th>
+              <th>GOLD H1 (60 วัน)</th>
+              <th>EURUSD H1 (60 วัน)</th>
+              <th>GOLD D1 (2 ปี)</th>
+              <th>คำแนะนำการใช้งานจริง</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kongsuk_MultiStrategy_EA</strong></td>
+              <td class="pos">+6.91% (PF 1.38, DD 4.96%)</td>
+              <td class="neg">-0.18%</td>
+              <td class="pos">+0.95% (DD 1.99%)</td>
+              <td>🏆 แนะนำใช้กับทองคำ (GOLD) นิ่ง DD ต่ำ</td>
+            </tr>
+            <tr>
+              <td><strong>KongsukEA_MA_Crossover</strong></td>
+              <td class="pos">+7.82% (PF 1.29, DD 4.90%)</td>
+              <td class="neg">-8.84%</td>
+              <td class="pos">+1.79% (DD 6.82%)</td>
+              <td>ใช้เฉพาะตลาดมีเทรนด์ (GOLD) ห้ามรันไซด์เวย์</td>
+            </tr>
+            <tr>
+              <td><strong>KongsukMacdCrossEA</strong></td>
+              <td class="neg">-4.45%</td>
+              <td class="pos">+16.92% (PF 2.14, DD 2.97%)</td>
+              <td class="pos">+0.65% (PF 1.03)</td>
+              <td>🏆 ตัวท็อปบน EURUSD H1 (Win Rate 51.7%)</td>
+            </tr>
+            <tr>
+              <td><strong>KongsukRsiOversoldEA</strong></td>
+              <td class="neg">-0.54%</td>
+              <td class="pos">+9.01% (PF 1.46, DD 4.96%)</td>
+              <td class="neg">-3.23%</td>
+              <td>ใช้เฉพาะ EURUSD ช่วงแกว่งในกรอบ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>📦 สิ่งที่จะได้รับในชุด Kongsuk EA Suite (รหัส EA01 — 590–1,490 บาท)</h2>
+      <div class="cards">
+        <div class="ea-card">
+          <div class="ea-name">1. คู่ทองคำ (GOLD / XAUUSD) — 2 ตัว</div>
+          <div class="ea-meta">Kongsuk_MultiStrategy_EA.ex5 + KongsukEA_MA_Crossover.ex5</div>
+          <div class="ea-desc">กลยุทธ์ Trend Following พร้อม Stop Loss / Take Profit ในตัวทุกออเดอร์</div>
+        </div>
+        <div class="ea-card">
+          <div class="ea-name">2. คู่ค่าเงิน (EURUSD) — 2 ตัว</div>
+          <div class="ea-meta">KongsukMacdCrossEA.ex5 + KongsukRsiOversoldEA.ex5</div>
+          <div class="ea-desc">คัดเฉพาะคู่ค่าเงินที่เหมาะกับ MACD และ RSI Reversion พร้อม SL คุมความเสี่ยง</div>
+        </div>
+        <div class="ea-card">
+          <div class="ea-name">3. โบนัสสายโหราศาสตร์ — AstroTradingEA v2</div>
+          <div class="ea-meta">AstroTradingEA_v2.ex5 (โค้ดจริง 958 บรรทัด)</div>
+          <div class="ea-desc">วิเคราะห์ดวง 3 ระบบ (ไทย-ตะวันตก-จีน + Transit รายวัน) ทำงานออฟไลน์บน MT5 ได้ทันที</div>
+        </div>
+        <div class="ea-card">
+          <div class="ea-name">4. คู่มือติดตั้ง + แนะนำการตั้งค่า Demo ก่อนใช้จริง</div>
+          <div class="ea-meta">ซัพพอร์ตตรงผ่าน LINE @val8437d</div>
+          <div class="ea-desc">แนะนำให้ผู้ซื้อทดสอบบนบัญชี Demo ของโบรกเกอร์ตนเองก่อนทุกครั้ง</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>⚠️ คำเตือนความเสี่ยงและข้อกำหนดทางกฎหมาย:</strong><br>
+      กองสุขจำหน่ายเฉพาะ <strong>ซอฟต์แวร์เครื่องมือช่วยเทรดสำหรับ MetaTrader 5</strong> เท่านั้น ไม่ใช่การชักชวนลงทุน ไม่รับฝากเงินบริหารพอร์ต และไม่มีการการันตีผลกำไรใดๆ การเทรดตลาดการเงินมีความเสี่ยงสูง ผลทดสอบจากข้อมูลย้อนหลังไม่สามารถรับประกันผลลัพธ์ในอนาคต ผู้ใช้งานต้องตัดสินใจและบริหารความเสี่ยงด้วยตนเอง
+    </section>
+  </main>
+  <script src="./kongsuk-ecosystem.js" data-app="ea" data-mode="public"></script>
+</body>
+</html>
