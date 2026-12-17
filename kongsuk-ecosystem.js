@@ -54,6 +54,28 @@
         scrollbar-width: none;
       }
       .ks-eco-nav::-webkit-scrollbar { display: none; }
+      .ks-eco-founder {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        padding: 3px 10px 3px 4px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(245, 183, 0, 0.2), rgba(16, 185, 129, 0.16));
+        border: 1px solid rgba(245, 183, 0, 0.55);
+        color: #fef08a;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .ks-eco-founder img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1.5px solid #f5b700;
+      }
       .ks-eco-pill {
         flex: 0 0 auto;
         text-decoration: none;
@@ -194,6 +216,12 @@
     const nav = document.createElement('nav');
     nav.className = 'ks-eco-nav';
     nav.setAttribute('aria-label', 'แถบเชื่อมระบบนิเวศกองสุข');
+    const avatarSrc = isPublic ? './naikongsuk_avatar.jpg' : '/assets/naikongsuk_avatar.jpg';
+    const founderBadge = document.createElement('a');
+    founderBadge.className = 'ks-eco-founder';
+    founderBadge.href = isPublic ? './index.html' : '/';
+    founderBadge.innerHTML = `<img src="${avatarSrc}" alt="นายกอง สุข" onerror="this.style.display='none'"><span>นายกอง สุข</span>`;
+    nav.appendChild(founderBadge);
     LINKS.forEach(link => {
       const a = document.createElement('a');
       a.className = 'ks-eco-pill';
@@ -268,8 +296,8 @@
         </div>
         <div class="ks-eco-grid"></div>
         <div class="ks-eco-foot">
-          <span>สนับสนุนกองสุขฟาร์ม • ฟาร์มเห็ดคำกอง</span>
-          <a href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener noreferrer">ทัก LINE @val8437d พิมพ์รหัสสินค้าได้เลย</a>
+          <span>คัดสรรและดูแลเองโดย <strong>นายกอง สุข</strong> • ฟาร์มเห็ดคำกอง</span>
+          <a href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener noreferrer">ทักตรงหา นายกอง สุข (LINE @val8437d)</a>
         </div>
       `;
 
