@@ -356,7 +356,10 @@
 
   body.live-mode .persona-tabs,
   body.live-mode .chips,
-  body.live-mode .voice-opts { display: none; }
+  body.live-mode .voice-opts,
+  body.live-mode #toggleKbBtn,
+  body.live-mode #downloadKbBtn,
+  body.live-mode #kbDrawer { display: none !important; }
 </style>
 </head>
 <body>
@@ -428,6 +431,12 @@
       </form>
 
       <div class="chips" id="quickChips"></div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="chip" id="toggleKbBtn" type="button" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;">📚 ดูคลังความรู้ทั้งหมด</button>
+        <button class="chip" id="downloadKbBtn" type="button" style="border-color:rgba(245,183,0,0.5);color:#fde68a;">📥 ดาวน์โหลดชุดความรู้ (.txt)</button>
+      </div>
+      <div id="kbDrawer" style="display:none;max-height:210px;overflow-y:auto;background:#0a0e16;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:8px;gap:6px;flex-direction:column;"></div>
 
       <div class="voice-opts">
         <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#e5e7eb;">
@@ -557,63 +566,14 @@
     }
   };
 
-  const EXTRA_KB = [
-    {
-      persona: 'farmer',
-      keywords: ['หลินจือ', 'เห็ด', 'ฟาร์ม', 'คำกอง', 'สรรพคุณ', 'ดียังไง'],
-      answer: 'เห็ดหลินจืออบแห้งฟาร์มเห็ดคำกอง ผมเพาะเองเก็บเองจากโรงเรือนครับ อบแห้งสะอาด ไม่มีสารกันเสีย เหมาะสำหรับต้มดื่มบำรุงร่างกาย พักผ่อนสบายขึ้น และดูแลสุขภาพคนทำงาน ทัก LINE @val8437d พิมพ์ FARM01 ได้เลย ของแท้ จริงใจ จากฟาร์มคำกองครับ!'
-    },
-    {
-      persona: 'farmer',
-      keywords: ['ต้ม', 'กินยังไง', 'ต้มกิน', 'วิธีต้ม', 'ชง', 'ดื่มยังไง'],
-      answer: 'วิธีต้มเห็ดหลินจืออบแห้งง่ายมากครับพี่ ใช้เห็ดฝาน 3 ถึง 5 ชิ้น ล้างน้ำสะอาด ต้มในน้ำ 1 ลิตร ไฟอ่อนประมาณ 15–20 นาที ดื่มอุ่นๆ หรือแช่เย็นจิบแทนน้ำได้ทั้งวัน เติมน้ำผึ้งหรือพุทราจีนนิดหน่อยจะหอมละมุนมากครับ!'
-    },
-    {
-      persona: 'farmer',
-      keywords: ['สั่ง', 'ราคา', 'ซื้อ', 'โซลาร์', 'เกษตร'],
-      answer: 'สั่งเห็ดหลินจืออบแห้งแท้จากฟาร์มคำกอง หรือดูของเกษตร-โซลาร์ที่ผมคัดเอง กดปุ่ม "ดูร้านค้ากองสุข" ด้านล่าง หรือทักตรงทาง LINE @val8437d ได้เลยครับ ส่งตรงจากฟาร์มถึงหน้าบ้าน!'
-    },
-    {
-      persona: 'trader',
-      keywords: ['ea', 'กี่ตัว', 'คู่อะไร', 'suite', 'บอท'],
-      answer: 'Kongsuk EA Suite คัดบอท MT5 มาครบ 5 ตัวในชุดเดียวครับ แยกตามนิสัยคู่เงินจริงคือ สายทองคำ GOLD (MultiStrategy กับ MA Crossover) และสาย EURUSD (MACD Cross กับ RSI Oversold) พร้อมแถม AstroTradingEA v2 ระบบโหราศาสตร์ 3 ประสานครับ ว่ากันตามข้อมูลจริง!'
-    },
-    {
-      persona: 'trader',
-      keywords: ['ผลทดสอบ', 'backtest', 'gold', 'eurusd', 'กำไร'],
-      answer: 'ผลทดสอบข้อมูลราคาตลาดจริง Yahoo Finance ทุนจำลอง 10,000 ดอลลาร์ เสี่ยง 1% ต่อไม้ หักสเปรดแล้ว: ทองคำ GOLD H1 ตัว MultiStrategy ทำได้ +6.91% (DD 4.96%) ส่วน EURUSD H1 ตัว MACD Cross ทำได้ +16.92% (PF 2.14, DD 2.97%) ดูตารางเต็มทั้งบวกและลบได้ที่หน้า Kongsuk EA Suite ครับ!'
-    },
-    {
-      persona: 'trader',
-      keywords: ['astro', 'โหราศาสตร์', 'ดวง'],
-      answer: 'AstroTradingEA v2 เป็นซอฟต์แวร์วิเคราะห์จังหวะตลาดบน MT5 ที่ผสานแนวคิดโหราศาสตร์ไทย จีน และตะวันตก แถมให้ฟรีในชุด Kongsuk EA Suite สำหรับทดสอบบนบัญชีเดโมก่อนตัดสินใจครับ'
-    },
-    {
-      persona: 'trader',
-      keywords: ['เสี่ยง', 'สั่งซื้อ', 'ซื้อขาด', 'ราคา'],
-      answer: 'ผมพูดตรงๆ เสมอครับ การเทรดมีความเสี่ยงสูง ผลทดสอบย้อนหลังไม่ได้การันตีอนาคต แนะนำให้รันทดสอบบนบัญชีเดโมก่อนเสมอ ชุดนี้จำหน่ายเป็นซอฟต์แวร์เครื่องมือซื้อขาด สอบถามทาง LINE @val8437d พิมพ์ EA01 ได้เลยครับ'
-    },
-    {
-      persona: 'dj90s',
-      keywords: ['คลื่น', 'วิทยุ', '90', 'เพลง', 'แนะนำ'],
-      answer: 'กองสุข 90s FM มี 4 คลื่นให้เลือกฟรี 24 ชม. ไม่มีโฆษณาครับ: 90.5 FM ยุค 90 โรแมนติก, 94.0 FM ซิตี้ป๊อปกลางคืน, 98.5 FM คาเฟ่เทปคาสเซ็ตต์ และ 102.5 FM เอาไฟล์ MP3 ในเครื่องพี่มาเปิดวนได้เลย พักหูฟังเพลงดีๆ กันนะครับชาว 90s!'
-    },
-    {
-      persona: 'dj90s',
-      keywords: ['เหนื่อย', 'กำลังใจ', 'ท้อ', 'สู้', 'เครียด'],
-      answer: 'พักหายใจลึกๆ ก่อนนะครับคนเก่ง วันนี้พี่ทำเต็มที่แล้วครับ อย่าลืมกินข้าวให้ตรงเวลา เปิดเพลงยุค 90 ฟังเบาๆ ให้ใจเย็นลง พรุ่งนี้ค่อยลุยกันใหม่ ดีเจ นายกอง สุข เป็นกำลังใจให้เสมอครับ 🫡'
-    },
-    {
-      persona: 'dj90s',
-      keywords: ['mp3', 'ไฟล์', 'เปิดเพลง'],
-      answer: 'ได้แน่นอนครับ! เข้าไปที่หน้า กองสุข 90s FM แล้วกดปุ่ม "+ เลือก MP3" ที่ช่อง 102.5 FM เลือกไฟล์เพลงจากเครื่องพี่ได้เลย เล่นวนต่อเนื่องพร้อมตลับเทปหมุนและโหมดไลฟ์ TikTok ได้ทันทีครับ'
-    },
-    {
-      persona: 'dj90s',
-      keywords: ['ไลฟ์', 'แรงงาน', 'สวัสดิการ'],
-      answer: 'มีครับ! เรามีห้องส่ง "กองสุข แรงงาน LIVE FM" ที่เปิดไลฟ์สด 24 ชม. ตอบสวัสดิการแรงงาน 2569 แบบวิทยุ 90s เลยครับ แตะสลับไปร่าง "คนแรงงาน" ด้านบนแล้วคุยต่อได้ทันที'
-    }
-  ];
+  const PERSONA_KB_FILES = {
+    worker: './labor_welfare_kb.json',
+    farmer: './kb_farmer.json',
+    trader: './kb_trader.json',
+    dj90s: './kb_dj90s.json',
+    news: './kb_news.json'
+  };
+  const PERSONA_KBS = { worker: [], farmer: [], trader: [], dj90s: [], news: [] };
 
   // โหลดภาพต้นฉบับ 4 ร่างไว้บนหน่วยความจำ + สุ่มสีผิวเปลือกตาจริงของแต่ละภาพ
   const loadedImgs = {};
@@ -683,6 +643,9 @@
   const subText = document.getElementById('subText');
   const subAction = document.getElementById('subAction');
   const quickChips = document.getElementById('quickChips');
+  const toggleKbBtn = document.getElementById('toggleKbBtn');
+  const downloadKbBtn = document.getElementById('downloadKbBtn');
+  const kbDrawer = document.getElementById('kbDrawer');
   const micBtn = document.getElementById('micBtn');
   const stopBtn = document.getElementById('stopBtn');
   const askForm = document.getElementById('askForm');
@@ -823,40 +786,30 @@
       };
     }
 
-    let bestLabor = null, bestLaborSc = 0;
-    for (const item of laborKB) {
-      let sc = 0;
-      if (item.title.toLowerCase().includes(q) && q.length >= 2) sc += 12;
-      for (const kw of (item.keywords || [])) {
-        if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length);
+    let bestHit = null, bestPersona = null, bestScore = 0;
+    for (const [pKey, list] of Object.entries(PERSONA_KBS)) {
+      for (const item of list) {
+        let sc = 0;
+        if (item.title.toLowerCase().includes(q) && q.length >= 2) sc += 14;
+        for (const kw of (item.keywords || [])) {
+          if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length);
+        }
+        if (sc > 0 && pKey === currentPersona) sc += 4;
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestHit = item;
+          bestPersona = pKey;
+        }
       }
-      if (sc > bestLaborSc) { bestLaborSc = sc; bestLabor = item; }
     }
 
-    let bestExtra = null, bestExtraSc = 0;
-    for (const item of EXTRA_KB) {
-      let sc = 0;
-      for (const kw of item.keywords) {
-        if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length) + (item.persona === currentPersona ? 4 : 0);
-      }
-      if (sc > bestExtraSc) { bestExtraSc = sc; bestExtra = item; }
-    }
-
-    if (bestLaborSc >= bestExtraSc && bestLaborSc > 0) {
-      if (currentPersona !== 'worker') switchPersona('worker', true);
+    if (bestHit && bestScore > 0) {
+      if (currentPersona !== bestPersona) switchPersona(bestPersona, true);
+      const pObj = PERSONAS[bestPersona];
       return {
-        header: `👷 นายกอง สุข ตอบ: ${bestLabor.title}`,
-        text: `${bestLabor.answer}\n\n${PERSONAS.worker.catchphrase}\n📌 อ้างอิง: ${bestLabor.ref}`,
-        cta: PERSONAS.worker.cta
-      };
-    }
-
-    if (bestExtraSc > 0) {
-      if (currentPersona !== bestExtra.persona) switchPersona(bestExtra.persona, true);
-      return {
-        header: `${PERSONAS[bestExtra.persona].name} ตอบคำถาม`,
-        text: bestExtra.answer,
-        cta: PERSONAS[bestExtra.persona].cta
+        header: `${pObj.name} • ${bestHit.title}`,
+        text: `${bestHit.answer}\n\n${pObj.catchphrase}\n📌 อ้างอิง: ${bestHit.ref}`,
+        cta: pObj.cta
       };
     }
 
@@ -927,6 +880,8 @@
         speakText(p.greeting);
       }
     }
+    kbDrawer.style.display = 'none';
+    renderKbDrawer(key);
   }
 
   // 🎬 วาดใบหน้าจริงพร้อมขยับปาก (Photorealistic Jaw Displacement) + กะพริบตา (Skin-Sampled Eyelid) + หายใจพยักหน้า 60fps
@@ -1131,6 +1086,72 @@
     liveModeBtn.textContent = on ? 'ออกโหมดไลฟ์' : 'โหมดไลฟ์เต็มจอ';
   });
 
+  function renderKbDrawer(key) {
+    const list = PERSONA_KBS[key] || [];
+    const extraCount = (key === 'news' && dailyNews && Array.isArray(dailyNews.stories)) ? dailyNews.stories.length : 0;
+    const total = list.length + extraCount;
+    toggleKbBtn.textContent = `📚 คลังความรู้ร่างนี้ (${total} เรื่อง)`;
+    kbDrawer.innerHTML = '';
+    if (key === 'news' && dailyNews && Array.isArray(dailyNews.stories)) {
+      dailyNews.stories.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.style.textAlign = 'left';
+        b.style.borderRadius = '9px';
+        b.textContent = `🔴 ข่าวสด ${s.slot}/3 (${s.source}): ${s.title}`;
+        b.addEventListener('click', () => { kbDrawer.style.display = 'none'; handleUserQuery(`ข่าวที่ ${s.slot}`); });
+        kbDrawer.appendChild(b);
+      });
+    }
+    list.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.textAlign = 'left';
+      b.style.borderRadius = '9px';
+      b.textContent = `${i + 1}. [${it.category}] ${it.title}`;
+      b.addEventListener('click', () => { kbDrawer.style.display = 'none'; handleUserQuery(it.title); });
+      kbDrawer.appendChild(b);
+    });
+  }
+
+  toggleKbBtn.addEventListener('click', () => {
+    const show = kbDrawer.style.display === 'none';
+    kbDrawer.style.display = show ? 'flex' : 'none';
+    if (show) renderKbDrawer(currentPersona);
+  });
+
+  downloadKbBtn.addEventListener('click', () => {
+    const p = PERSONAS[currentPersona];
+    const list = PERSONA_KBS[currentPersona] || [];
+    const lines = [
+      `========================================================`,
+      `ชุดคลังความรู้เฉพาะทาง: ${p.name}`,
+      `${p.trait}`,
+      `จำนวนความรู้ที่ติดตั้ง: ${list.length} หัวข้อ (ข้อมูลจริง 100% โดยโครงการกองสุข)`,
+      `เว็บใช้งาน 24 ชม.: https://paitoolr.github.io/kongsuk/naikongsuk_talk.html?persona=${currentPersona}`,
+      `========================================================\n`
+    ];
+    if (currentPersona === 'news' && dailyNews && Array.isArray(dailyNews.stories)) {
+      lines.push(`--- 3 ข่าวเด่นประจำวัน (${dailyNews.updated_at}) ---\n`);
+      dailyNews.stories.forEach(s => {
+        lines.push(`[ข่าวที่ ${s.slot}] (${s.source}) ${s.title}\n${s.summary}\nแหล่งข่าว: ${s.link}\n`);
+      });
+      lines.push(`\n--- คู่มือรู้ทันข่าวและภัยไซเบอร์ (${list.length} หัวข้อ) ---\n`);
+    }
+    list.forEach((it, idx) => {
+      lines.push(`${idx + 1}. ${it.title} [${it.category}]\n${it.answer}\nอ้างอิง: ${it.ref}\n`);
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `kongsuk_knowledge_${currentPersona}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
   // Expose deterministic test hook for Playwright visual QA (mid-speech / blink check)
   window.__kongsukTestState = (speakOn, forceBlink) => {
     if (speakOn) { setStatus('speaking', 'กำลังพูดโต้ตอบ...'); jawOpen = 0.82; jawTarget = 0.82; }
@@ -1140,10 +1161,15 @@
   const urlPersona = new URLSearchParams(location.search).get('persona');
   const startPersona = PERSONAS[urlPersona] ? urlPersona : 'news';
 
-  fetch('./labor_welfare_kb.json')
-    .then(r => r.json())
-    .then(d => { laborKB = Array.isArray(d) ? d : []; })
-    .catch(() => {});
+  Promise.all(
+    Object.entries(PERSONA_KB_FILES).map(([k, url]) =>
+      fetch(url).then(r => r.json()).then(d => {
+        PERSONA_KBS[k] = Array.isArray(d) ? d : [];
+      }).catch(() => {})
+    )
+  ).then(() => {
+    renderKbDrawer(currentPersona);
+  });
 
   fetch('./daily_news.json')
     .then(r => r.json())
@@ -1156,6 +1182,7 @@
         subText.textContent = b.text;
         renderCTA(b.cta);
       }
+      renderKbDrawer(currentPersona);
     })
     .catch(() => {});
 
