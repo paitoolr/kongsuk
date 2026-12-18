@@ -78,7 +78,7 @@
 <body>
   <main class="wrap">
     <section class="hero">
-      <img src="./naikongsuk_avatar.jpg" alt="นายกอง สุข" onerror="this.src='./naikongsuk_avatar.jpg'">
+      <img src="./naikongsuk_worker.jpg" alt="นายกอง สุข (คนแรงงาน)" onerror="this.src='./naikongsuk_worker.jpg'">
       <div style="flex:1;min-width:220px;">
         <span class="badge">👷 อัปเดตกฎหมายแรงงาน & ประกันสังคม 2568–2569 (ฟรี 24 ชม.)</span>
         <h1>นายกอง สุข — ตอบคำถามสวัสดิการแรงงาน</h1>
@@ -95,7 +95,7 @@
 
       <div class="chat-box" id="chat-box">
         <div class="msg bot">
-          <img class="msg-avatar" src="./naikongsuk_avatar.jpg" alt="นายกอง สุข" onerror="this.src='./naikongsuk_avatar.jpg'">
+          <img class="msg-avatar" src="./naikongsuk_worker.jpg" alt="นายกอง สุข (คนแรงงาน)" onerror="this.src='./naikongsuk_worker.jpg'">
           <div class="bubble">สวัสดีครับพี่น้องแรงงานทุกคน! ผม <strong>"นายกอง สุข"</strong> ยินดีช่วยเช็กสิทธิสวัสดิการแรงงานและประกันสังคมปี 2569 ให้ฟรีครับ 🫡
 
 ลองแตะปุ่มหัวข้อด้านบน หรือพิมพ์คำถามง่ายๆ เช่น <em>"ลาคลอดได้กี่วัน"</em>, <em>"โดนเลิกจ้างได้กี่เดือน"</em>, <em>"ว่างงานได้กี่บาท"</em>, <em>"ทำฟันได้เท่าไร"</em> ได้เลยครับ!</div>
@@ -264,8 +264,8 @@
   <script>
     let KB = [];
     const avatarSrc = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
-      ? '/assets/naikongsuk_avatar.jpg'
-      : './naikongsuk_avatar.jpg';
+      ? '/assets/naikongsuk_worker.jpg'
+      : './naikongsuk_worker.jpg';
 
     function fmtBaht(n) {
       return '฿' + Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -219,7 +219,10 @@
     const nav = document.createElement('nav');
     nav.className = 'ks-eco-nav';
     nav.setAttribute('aria-label', 'แถบเชื่อมระบบนิเวศกองสุข');
-    const avatarSrc = isPublic ? './naikongsuk_avatar.jpg' : '/assets/naikongsuk_avatar.jpg';
+    const personaFile = appId === 'welfare'
+      ? 'naikongsuk_worker.jpg'
+      : (appId === 'radio' ? 'naikongsuk_dj90s.jpg' : (appId === 'ea' ? 'naikongsuk_trader.jpg' : 'naikongsuk_avatar.jpg'));
+    const avatarSrc = isPublic ? ('./' + personaFile) : ('/assets/' + personaFile);
     const founderBadge = document.createElement('a');
     founderBadge.className = 'ks-eco-founder';
     founderBadge.href = isPublic ? './index.html' : '/';
