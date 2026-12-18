@@ -4,7 +4,7 @@
   const appId = (scriptEl && scriptEl.getAttribute('data-app')) || 'web';
   const mode = (scriptEl && scriptEl.getAttribute('data-mode')) || 'local';
   const isPublic = mode === 'public';
-  const showPromo = !['finflow', 'affiliate', 'shop', 'dashboard', 'home'].includes(appId);
+  const showPromo = !['finflow', 'affiliate', 'shop', 'dashboard', 'home', 'talk'].includes(appId);
 
   const LINKS = isPublic
     ? [
