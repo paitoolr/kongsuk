@@ -106,11 +106,13 @@
     </section>
 
     <section class="panel">
-      <h2>🧮 เครื่องคิดเลขสิทธิแรงงาน 3-in-1 (คำนวณบาทเป๊ะตามกฎหมาย 2569)</h2>
+      <h2>🧮 เครื่องมือสิทธิแรงงาน 5-in-1 (คำนวณบาทเป๊ะ + ร่างคำร้องฟรี)</h2>
       <div class="calc-tabs">
         <button class="chip active" data-calc="sev" type="button">💼 ค่าชดเชยเลิกจ้าง (ม.118)</button>
         <button class="chip" data-calc="ot" type="button">⏱️ คำนวณค่า OT</button>
         <button class="chip" data-calc="unemp" type="button">📋 เงินว่างงาน ม.33 (เพดานใหม่ 17,500)</button>
+        <button class="chip" data-calc="pension" type="button">👴 บำนาญชราภาพ (อายุ 55 ปี)</button>
+        <button class="chip" data-calc="complaint" type="button">📝 ร่างคำร้องแรงงาน (คร.7 เบื้องต้น)</button>
       </div>
 
       <!-- Calculator 1: Severance -->
@@ -176,6 +178,70 @@
         </div>
         <div class="result-box" id="un-out"></div>
       </div>
+
+      <!-- Calculator 4: SSO Old-Age Pension (Age 55) -->
+      <div class="calc-pane" id="pane-pension">
+        <div class="form-row">
+          <div class="field">
+            <label for="pen-salary">ค่าจ้างเฉลี่ย 60 เดือนสุดท้าย (บาท)</label>
+            <input id="pen-salary" type="number" min="0" value="17500">
+          </div>
+          <div class="field">
+            <label for="pen-months">จำนวนเดือนที่ส่งประกันสังคมสะสมทั้งหมด (180 เดือน = 15 ปี)</label>
+            <input id="pen-months" type="number" min="1" max="600" value="240">
+          </div>
+          <div class="field">
+            <label for="pen-scheme">เกณฑ์ฐานเพดานค่าจ้างที่ใช้คำนวณ</label>
+            <select id="pen-scheme">
+              <option value="m33_2569">ม.33 เพดานใหม่ปี 2569 (สูงสุด 17,500 บ.)</option>
+              <option value="m33_old">ม.33 เพดานเดิม (สูงสุด 15,000 บ.)</option>
+              <option value="m39">ม.39 (ฐานคงที่ 4,800 บ.)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="pen-out"></div>
+      </div>
+
+      <!-- Tool 5: Labor Complaint Draft (Kr.7 Prep - 100% Local Privacy) -->
+      <div class="calc-pane" id="pane-complaint">
+        <div class="form-row">
+          <div class="field">
+            <label for="cmp-emp">ชื่อ-นามสกุล ลูกจ้าง (ประมวลผลเฉพาะในเครื่องคุณ ไม่ส่งขึ้นเซิร์ฟเวอร์)</label>
+            <input id="cmp-emp" type="text" placeholder="เช่น นายสมชาย ใจดี">
+          </div>
+          <div class="field">
+            <label for="cmp-company">ชื่อนายจ้าง / บริษัท / ร้านค้า</label>
+            <input id="cmp-company" type="text" placeholder="เช่น บริษัท ตัวอย่าง จำกัด">
+          </div>
+          <div class="field">
+            <label for="cmp-type">ประเภทปัญหาที่ต้องการร้องเรียน</label>
+            <select id="cmp-type">
+              <option value="unpaid_wage">นายจ้างเบี้ยวเงินเดือน / จ่ายค่าจ้างล่าช้า (ม.70)</option>
+              <option value="unpaid_severance">ถูกเลิกจ้างโดยไม่จ่ายค่าชดเชยตามอายุงาน (ม.118)</option>
+              <option value="unpaid_ot">ไม่จ่ายค่าล่วงเวลา OT / ค่าทำงานวันหยุด (ม.61–63)</option>
+              <option value="illegal_deduction">หักเงินเดือนไม่เป็นธรรมโดยไม่มีเหตุตามกฎหมาย (ม.76)</option>
+              <option value="no_notice_pay">ให้ออกทันทีไม่บอกล่วงหน้า ไม่จ่ายค่าตกใจ (ม.17)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cmp-amount">ยอดเงินที่ค้างจ่ายโดยประมาณ (บาท)</label>
+            <input id="cmp-amount" type="number" min="0" value="18000">
+          </div>
+          <div class="field">
+            <label for="cmp-date">วันที่เกิดเหตุ / วันที่ถูกเลิกจ้าง</label>
+            <input id="cmp-date" type="date">
+          </div>
+          <div class="field">
+            <label for="cmp-detail">สรุปเหตุการณ์สั้นๆ</label>
+            <input id="cmp-detail" type="text" placeholder="เช่น ทำงานครบเดือนแล้วนายจ้างไม่โอนค่าจ้างตามกำหนด">
+          </div>
+        </div>
+        <textarea id="cmp-out" readonly style="width:100%;min-height:220px;background:#0c1018;color:#ecfdf5;border:1px solid rgba(16,185,129,0.35);border-radius:12px;padding:12px;font-family:inherit;font-size:13px;line-height:1.55;resize:vertical;"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-green" id="cmp-copy" type="button">📋 คัดลอกร่างคำร้อง + เช็กลิสต์หลักฐาน</button>
+          <span id="cmp-status" style="font-size:12.5px;color:#6ee7b7;"></span>
+        </div>
+      </div>
     </section>
 
     <section class="panel">
@@ -232,17 +298,21 @@
       return best;
     }
 
+    function escHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
     function askQuestion(q) {
       const clean = String(q || '').trim();
       if (!clean) return;
       appendMsg('user', clean);
       const hit = findBestAnswer(clean);
       if (hit) {
-        appendMsg('bot', `<strong>${hit.title}</strong>\n\n${hit.answer}`, hit.ref);
+        appendMsg('bot', `<strong>${escHtml(hit.title)}</strong>\n\n${escHtml(hit.answer)}`, escHtml(hit.ref));
       } else {
         appendMsg(
           'bot',
-          `เรื่อง "${clean}" นายกอง สุข ยังไม่มีรายละเอียดเฉพาะเคสนี้ในฐานข้อมูลครับ\n\nแนะนำให้ลองแตะปุ่มหัวข้อด้านบน หรือโทรสอบถามเจ้าหน้าที่โดยตรงฟรีที่:\n• ประกันสังคม โทร 1506 (24 ชม.)\n• กรมสวัสดิการและคุ้มครองแรงงาน โทร 1506 กด 3 หรือ 1546`,
+          `เรื่อง "${escHtml(clean)}" นายกอง สุข ยังไม่มีรายละเอียดเฉพาะเคสนี้ในฐานข้อมูลครับ\n\nแนะนำให้ลองแตะปุ่มหัวข้อด้านบน หรือโทรสอบถามเจ้าหน้าที่โดยตรงฟรีที่:\n• ประกันสังคม โทร 1506 (24 ชม.)\n• กรมสวัสดิการและคุ้มครองแรงงาน โทร 1506 กด 3 หรือ 1546`,
           'ยืนยันข้อมูลทางการได้ที่สายด่วน 1506 / 1546'
         );
       }
@@ -308,11 +378,90 @@
         `<div style="font-size:12.5px;color:#d1fae5;">เฉลี่ยวันละ ${fmtBaht(perDay)} สูงสุดไม่เกิน ${maxDays} วัน (ต้องขึ้นทะเบียนว่างงานภายใน 30 วันหลังออกงาน)</div>`;
     }
 
+    function calcPension() {
+      const sal = Math.max(0, Number(document.getElementById('pen-salary').value || 0));
+      const months = Math.max(0, Math.floor(Number(document.getElementById('pen-months').value || 0)));
+      const scheme = document.getElementById('pen-scheme').value;
+      const cap = scheme === 'm39' ? 4800 : (scheme === 'm33_old' ? 15000 : 17500);
+      const base = Math.min(sal, cap);
+      const out = document.getElementById('pen-out');
+
+      if (months < 12) {
+        const est = base * 0.03 * months;
+        out.innerHTML =
+          `<div>ส่งสมทบ ${months} เดือน (น้อยกว่า 12 เดือน) → เข้าเกณฑ์ <strong>บำเหน็จชราภาพ (เงินก้อนครั้งเดียว)</strong></div>` +
+          `<div class="result-big">ประมาณ ${fmtBaht(est)}</div>` +
+          `<div style="font-size:12.5px;color:#d1fae5;">คิดเฉพาะเงินสมทบส่วนลูกจ้าง 3% จากฐาน ${fmtBaht(base)} (รับเมื่ออายุครบ 55 ปี และสิ้นสุดความเป็นผู้ประกันตน)</div>`;
+      } else if (months < 180) {
+        const est = base * 0.06 * months;
+        out.innerHTML =
+          `<div>ส่งสมทบ ${months} เดือน (ไม่ครบ 180 เดือน / 15 ปี) → เข้าเกณฑ์ <strong>บำเหน็จชราภาพ (เงินก้อนครั้งเดียว)</strong></div>` +
+          `<div class="result-big">เงินต้นประมาณ ${fmtBaht(est)}</div>` +
+          `<div style="font-size:12.5px;color:#d1fae5;">รวมส่วนลูกจ้าง 3% + นายจ้าง 3% จากฐาน ${fmtBaht(base)} (*ยังไม่รวมดอกผลตอบแทนประจำปี เช็กยอดจริงในแอป SSO Plus)</div>`;
+      } else {
+        const extraYears = Math.floor((months - 180) / 12);
+        const pct = 20 + (1.5 * extraYears);
+        const monthly = base * (pct / 100);
+        const twentyYr = monthly * 240;
+        out.innerHTML =
+          `<div>ส่งสมทบ ${months} เดือน (${(months / 12).toFixed(1)} ปี | ส่วนเกิน 15 ปี = ${extraYears} ปีเต็ม) → อัตรา <strong>${pct.toFixed(1)}%</strong> ของฐาน ${fmtBaht(base)}</div>` +
+          `<div class="result-big">บำนาญ ${fmtBaht(monthly)} / เดือน ตลอดชีพ</div>` +
+          `<div style="font-size:12.5px;color:#d1fae5;">• รับรวมต่อปี: <strong>${fmtBaht(monthly * 12)}</strong> | หากรับต่อเนื่อง 20 ปี (อายุ 55–75 ปี): รวม <strong>${fmtBaht(twentyYr)}</strong><br>• ⚠️ หมายเหตุ: หากย้ายไปส่ง ม.39 ในช่วง 60 เดือนสุดท้าย ฐานเฉลี่ยจะลดลงเหลือ 4,800 บาทครับ</div>`;
+      }
+    }
+
+    function buildComplaintDraft() {
+      const emp = (document.getElementById('cmp-emp').value || '').trim() || '[ชื่อ-นามสกุล ลูกจ้าง]';
+      const company = (document.getElementById('cmp-company').value || '').trim() || '[ชื่อนายจ้าง / บริษัท]';
+      const typeEl = document.getElementById('cmp-type');
+      const issueLabel = typeEl.options[typeEl.selectedIndex].text;
+      const amount = Math.max(0, Number(document.getElementById('cmp-amount').value || 0));
+      const dt = document.getElementById('cmp-date').value || new Date().toISOString().slice(0, 10);
+      const detail = (document.getElementById('cmp-detail').value || '').trim() || 'ไม่ได้รับเงินตามสิทธิที่ พ.ร.บ. คุ้มครองแรงงานกำหนด';
+
+      document.getElementById('cmp-out').value =
+`=== ร่างข้อมูลเตรียมยื่นคำร้องแรงงาน (แบบ คร.7 เบื้องต้น) ===
+เรียน: พนักงานตรวจแรงงาน (สำนักงานสวัสดิการและคุ้มครองแรงงานในเขตพื้นที่)
+
+1. ผู้ร้อง (ลูกจ้าง): ${emp}
+2. นายจ้าง / สถานประกอบการ: ${company}
+3. เรื่องที่ร้องเรียน: ${issueLabel}
+4. วันที่เกิดเหตุ / วันที่ถูกเลิกจ้าง: ${dt}
+5. จำนวนเงินที่เรียกร้องโดยประมาณ: ${fmtBaht(amount)}
+6. สรุปเหตุการณ์: ${detail}
+
+คำขอเบื้องต้น: ขอให้พนักงานตรวจแรงงานตรวจสอบข้อเท็จจริงและมีคำสั่งให้นายจ้างจ่ายเงินตามสิทธิ พ.ร.บ. คุ้มครองแรงงาน พร้อมดอกเบี้ยร้อยละ 15 ต่อปี (มาตรา 9)
+
+--- เช็กลิสต์หลักฐานที่ต้องเตรียม (ยื่นฟรี 0 บาท ไม่ต้องจ้างทนาย) ---
+[ ] สำเนาบัตรประชาชน
+[ ] สัญญาจ้าง / บัตรพนักงาน / แชตไลน์สั่งงาน
+[ ] สลิปเงินเดือน หรือ Statement ธนาคารย้อนหลัง
+[ ] บันทึกตอกบัตร / ตารางกะ / หนังสือเลิกจ้าง (ถ้ามี)
+[ ] ชื่อที่อยู่และเบอร์โทรสถานประกอบการ
+
+📞 โทรปรึกษาเจ้าหน้าที่ฟรี: 1506 กด 3 หรือ 1546 | ยื่นออนไลน์: labour.go.th`;
+    }
+
+    document.getElementById('cmp-copy').addEventListener('click', async () => {
+      const txt = document.getElementById('cmp-out').value;
+      const st = document.getElementById('cmp-status');
+      try {
+        await navigator.clipboard.writeText(txt);
+        st.textContent = '✅ คัดลอกร่างคำร้องเรียบร้อยแล้ว นำไปวางใช้งานได้เลยครับ';
+      } catch (_e) {
+        document.getElementById('cmp-out').select();
+        document.execCommand('copy');
+        st.textContent = '✅ คัดลอกร่างคำร้องเรียบร้อยแล้วครับ';
+      }
+    });
+
     ['sev-salary', 'sev-years'].forEach(id => document.getElementById(id).addEventListener('input', calcSeverance));
     ['ot-salary', 'ot-h15', 'ot-h20', 'ot-h30'].forEach(id => document.getElementById(id).addEventListener('input', calcOT));
     ['un-salary', 'un-type'].forEach(id => document.getElementById(id).addEventListener('input', calcUnemp));
+    ['pen-salary', 'pen-months', 'pen-scheme'].forEach(id => document.getElementById(id).addEventListener('input', calcPension));
+    ['cmp-emp', 'cmp-company', 'cmp-type', 'cmp-amount', 'cmp-date', 'cmp-detail'].forEach(id => document.getElementById(id).addEventListener('input', buildComplaintDraft));
 
-    calcSeverance(); calcOT(); calcUnemp();
+    calcSeverance(); calcOT(); calcUnemp(); calcPension(); buildComplaintDraft();
 
     fetch('./labor_welfare_kb.json').then(r => r.json()).then(data => {
       KB = data;
