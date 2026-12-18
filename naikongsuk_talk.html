@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>นายกอง สุข Live Avatar — ตัวคนพูดได้ ขยับปาก กะพริบตา โต้ตอบ 4 บุคลิก</title>
+<title>นายกอง สุข Live Avatar — ตัวคนพูดได้ โต้ตอบ 5 บุคลิก + เล่าข่าววันละ 3 ข่าว</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -46,26 +46,26 @@
     padding: 14px 12px 138px;
   }
 
-  /* 🎭 สลับ 4 บทบาท + บุคลิกเฉพาะตัว */
+  /* 🎭 สลับ 5 บทบาท + บุคลิกเฉพาะตัว */
   .persona-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
   }
   .p-btn {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px 4px;
+    border-radius: 11px;
+    padding: 6px 2px;
     color: #d1d5db;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
   }
   .p-btn img {
@@ -361,11 +361,15 @@
 </head>
 <body>
   <main class="stage-shell">
-    <!-- 4 บทบาท + บุคลิกเฉพาะตัว -->
+    <!-- 5 บทบาท + บุคลิกเฉพาะตัว -->
     <section class="persona-tabs" aria-label="เลือกบทบาทของ นายกอง สุข">
-      <button class="p-btn active" data-persona="worker" type="button">
+      <button class="p-btn active" data-persona="news" type="button">
+        <img src="./naikongsuk_news.jpg" alt="เล่าข่าว" onerror="this.src='./naikongsuk_news.jpg'">
+        <span>📰 เล่าข่าว</span>
+      </button>
+      <button class="p-btn" data-persona="worker" type="button">
         <img src="./naikongsuk_worker.jpg" alt="คนแรงงาน" onerror="this.src='./naikongsuk_worker.jpg'">
-        <span>👷 คนแรงงาน</span>
+        <span>👷 แรงงาน</span>
       </button>
       <button class="p-btn" data-persona="farmer" type="button">
         <img src="./naikongsuk_avatar.jpg" alt="เกษตรกร" onerror="this.src='./naikongsuk_avatar.jpg'">
@@ -439,8 +443,29 @@
   const isLocal = (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
   const assetPath = fn => isLocal ? ('/assets/' + fn) : ('./' + fn);
 
-  // พิกัดใบหน้าจริง (512x512) ที่วัดละเอียดทีละพิกเซลจากภาพต้นฉบับทั้ง 4 ร่าง
+  // พิกัดใบหน้าจริง (512x512) ที่วัดละเอียดทีละพิกเซลจากภาพต้นฉบับทั้ง 5 ร่าง
   const PERSONAS = {
+    news: {
+      name: '📰 นายกอง สุข • ผู้ประกาศข่าวประจำวัน',
+      trait: 'บุคลิก: ฉะฉาน ชัดถ้อยชัดคำ คัดข่าวไทยจริงวันละ 3 ข่าว ไม่มีข่าวปลอม',
+      moodIdle: '📺 พร้อมสรุป 3 ข่าวเด่นวันนี้',
+      moodSpeak: '🔴 กำลังรายงานข่าวสด',
+      catchphrase: 'สรุปชัด คัดจริง วันละ 3 ข่าว โดย นายกอง สุข!',
+      avatar: 'naikongsuk_news.jpg',
+      accent: '#ef4444',
+      voice: { rate: 1.03, pitch: 0.90 },
+      lm: { lx: 216, ly: 182, rx: 282, ry: 182, ew: 17, eh: 7.5, mx: 250, my: 255, mw: 31, chinY: 305 },
+      greeting: 'สวัสดีครับ ผม นายกอง สุข ประจำโต๊ะข่าวกองสุขครับ คัด 3 ข่าวจริงสำคัญของไทยวันนี้มาสรุปให้ฟังแบบเข้าใจง่าย กดปุ่ม "เล่าครบ 3 ข่าววันนี้" หรือเลือกฟังทีละข่าวด้านล่างได้เลยครับ!',
+      chips: [
+        'เล่าครบ 3 ข่าววันนี้',
+        'ข่าวที่ 1 วันนี้',
+        'ข่าวที่ 2 วันนี้',
+        'ข่าวที่ 3 วันนี้'
+      ],
+      cta: [
+        { label: '📻 เปิดห้องไลฟ์สดแรงงาน', href: './welfare_live.html' }
+      ]
+    },
     worker: {
       name: '👷 นายกอง สุข • คนแรงงาน',
       trait: 'บุคลิก: หนักแน่น จริงใจ พูดชัด ปกป้องสิทธิพี่น้องแรงงาน',
@@ -629,7 +654,8 @@
   });
 
   let laborKB = [];
-  let currentPersona = 'worker';
+  let dailyNews = null;
+  let currentPersona = 'news';
   let isSpeaking = false;
   let isListening = false;
   let recognition = null;
@@ -675,6 +701,37 @@
     charMood.textContent = isListening ? '🤔 กำลังตั้งใจฟังพี่พูด' : (isSpeaking ? p.moodSpeak : p.moodIdle);
   }
 
+  function buildNewsReply(slotIndex) {
+    if (!dailyNews || !Array.isArray(dailyNews.stories) || !dailyNews.stories.length) {
+      return {
+        header: '📰 นายกอง สุข • โต๊ะข่าวประจำวัน',
+        text: 'กำลังโหลดข่าวจริงประจำวัน 3 ข่าวครับ ลองกดอีกครั้งในสักครู่ครับ',
+        cta: PERSONAS.news.cta
+      };
+    }
+    if (slotIndex === 0) {
+      const links = dailyNews.stories.map(s => ({
+        label: `🔗 แหล่งข่าวที่ ${s.slot} (${s.source})`,
+        href: s.link,
+        external: true
+      }));
+      return {
+        header: `📺 สรุป 3 ข่าวเด่นประจำวัน (${dailyNews.updated_at})`,
+        text: dailyNews.full_briefing_script,
+        cta: links
+      };
+    }
+    const story = dailyNews.stories[slotIndex - 1] || dailyNews.stories[0];
+    return {
+      header: `📰 ข่าวที่ ${story.slot}/3 • ${story.source} (${dailyNews.date_th})`,
+      text: `${story.script}\n\n${PERSONAS.news.catchphrase}`,
+      cta: [
+        { label: `🔗 อ่านข่าวเต็มที่ ${story.source}`, href: story.link, external: true },
+        { label: '📺 ฟังครบทั้ง 3 ข่าว', href: '#all-news', onClick: () => handleUserQuery('เล่าครบ 3 ข่าววันนี้') }
+      ]
+    };
+  }
+
   function renderCTA(items) {
     subAction.innerHTML = '';
     (items || []).forEach(c => {
@@ -683,6 +740,9 @@
       a.href = c.href;
       a.textContent = c.label;
       if (c.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      if (c.onClick) {
+        a.addEventListener('click', (e) => { e.preventDefault(); c.onClick(); });
+      }
       subAction.appendChild(a);
     });
   }
@@ -745,6 +805,16 @@
 
   function findReply(query) {
     const q = String(query || '').trim().toLowerCase();
+
+    // 0. ตรวจคำสั่งขอฟังข่าวประจำวัน 3 ข่าว (สลับเป็นร่างผู้ประกาศข่าวอัตโนมัติ)
+    if (/(เล่าข่าว|สรุปข่าว|ข่าววันนี้|3 ข่าว|สามข่าว|ข่าวเด่น|ข่าวที่\s*[123]|ข่าวแรก|ข่าวสอง|ข่าวสาม)/.test(q)) {
+      if (currentPersona !== 'news') switchPersona('news', true);
+      if (/ข่าวที่\s*1|ข่าวแรก/.test(q)) return buildNewsReply(1);
+      if (/ข่าวที่\s*2|ข่าวสอง/.test(q)) return buildNewsReply(2);
+      if (/ข่าวที่\s*3|ข่าวสาม/.test(q)) return buildNewsReply(3);
+      return buildNewsReply(0);
+    }
+
     if (/^(สวัสดี|หวัดดี|ดีครับ|ดีจ้า|ฮัลโหล|ชื่ออะไร|คุณคือใคร|แนะนำตัว)/.test(q)) {
       return {
         header: `${PERSONAS[currentPersona].name} ทักทายครับ`,
@@ -820,21 +890,42 @@
     pBtns.forEach(b => b.classList.toggle('active', b.dataset.persona === key));
 
     quickChips.innerHTML = '';
-    p.chips.forEach(txt => {
+    const chipList = (key === 'news' && dailyNews && Array.isArray(dailyNews.stories))
+      ? [
+          `📺 เล่าครบ 3 ข่าววันนี้ (${dailyNews.date_th})`,
+          ...dailyNews.stories.map(s => `ข่าวที่ ${s.slot}: ${s.title.slice(0, 34)}${s.title.length > 34 ? '…' : ''}`)
+        ]
+      : p.chips;
+
+    chipList.forEach((txt, idx) => {
       const b = document.createElement('button');
       b.className = 'chip';
       b.type = 'button';
       b.textContent = txt;
-      b.addEventListener('click', () => handleUserQuery(txt));
+      b.addEventListener('click', () => {
+        if (key === 'news' && dailyNews) {
+          handleUserQuery(idx === 0 ? 'เล่าครบ 3 ข่าววันนี้' : `ข่าวที่ ${idx}`);
+        } else {
+          handleUserQuery(txt);
+        }
+      });
       quickChips.appendChild(b);
     });
 
     if (!silent) {
       nextBlinkAt = performance.now() + 120;
-      subHeader.textContent = p.name;
-      subText.textContent = p.greeting;
-      renderCTA(p.cta);
-      speakText(p.greeting);
+      if (key === 'news' && dailyNews) {
+        const brief = buildNewsReply(0);
+        subHeader.textContent = brief.header;
+        subText.textContent = brief.text;
+        renderCTA(brief.cta);
+        speakText(brief.text);
+      } else {
+        subHeader.textContent = p.name;
+        subText.textContent = p.greeting;
+        renderCTA(p.cta);
+        speakText(p.greeting);
+      }
     }
   }
 
@@ -1046,13 +1137,30 @@
     if (forceBlink) { nextBlinkAt = performance.now() - 88; }
   };
 
+  const urlPersona = new URLSearchParams(location.search).get('persona');
+  const startPersona = PERSONAS[urlPersona] ? urlPersona : 'news';
+
   fetch('./labor_welfare_kb.json')
     .then(r => r.json())
     .then(d => { laborKB = Array.isArray(d) ? d : []; })
     .catch(() => {});
 
-  switchPersona('worker', true);
-  renderCTA(PERSONAS.worker.cta);
+  fetch('./daily_news.json')
+    .then(r => r.json())
+    .then(d => {
+      dailyNews = d;
+      if (currentPersona === 'news') {
+        switchPersona('news', true);
+        const b = buildNewsReply(0);
+        subHeader.textContent = b.header;
+        subText.textContent = b.text;
+        renderCTA(b.cta);
+      }
+    })
+    .catch(() => {});
+
+  switchPersona(startPersona, true);
+  renderCTA(PERSONAS[startPersona].cta);
   requestAnimationFrame(drawAnimatedFace);
 })();
 </script>
