@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>นายกอง สุข Live Talk — คุยโต้ตอบด้วยเสียง 4 บทบาท (เคลื่อนไหวได้จริง)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b10;
+    --surface: #121722;
+    --surface-2: #192030;
+    --border: rgba(255,255,255,0.10);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #f5b700;
+    --mint: #10b981;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 0%, #1a2436 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 12px 12px 44px;
+  }
+  body.live-mode { padding: 0; background: #06080c; }
+
+  .stage-shell {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.live-mode .stage-shell {
+    max-width: 430px;
+    min-height: 100dvh;
+    justify-content: center;
+    padding: 18px 14px 140px;
+  }
+
+  /* 🎭 แถบสลับ 4 บทบาทของ นายกอง สุข */
+  .persona-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .p-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 4px;
+    color: #d1d5db;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .p-btn img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+  }
+  .p-btn.active {
+    background: rgba(245, 183, 0, 0.14);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .p-btn.active img { border-color: var(--accent); }
+
+  /* 🎥 เวทีตัวตนเคลื่อนไหว (Alive Avatar Stage) */
+  .avatar-stage {
+    position: relative;
+    background: radial-gradient(circle at 50% 35%, rgba(245, 183, 0, 0.14) 0%, #0d121c 65%, #070a10 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 16px 14px 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+  }
+
+  .stage-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .state-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+  }
+  .state-pill.speaking {
+    background: rgba(245, 183, 0, 0.18);
+    border-color: rgba(245, 183, 0, 0.65);
+    color: #fde68a;
+  }
+  .state-pill.listening {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.7);
+    color: #fca5a5;
+  }
+  .state-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: blinkDot 1.4s ease-in-out infinite;
+  }
+  @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .mode-btn {
+    background: rgba(255,255,255,0.07);
+    color: #e5e7eb;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 🕺 กรอบเคลื่อนไหวมีชีวิต (Breathing + Sway + Speaking Cadence + Aura Rings) */
+  .portrait-rig {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 8px;
+  }
+  .aura-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(245, 183, 0, 0.28);
+    opacity: 0.55;
+    transform: scale(1);
+    transition: transform 0.12s ease, border-color 0.2s ease, opacity 0.2s ease;
+    pointer-events: none;
+  }
+  .aura-ring.r2 {
+    inset: -20px;
+    border-color: rgba(16, 185, 129, 0.2);
+    opacity: 0.35;
+  }
+  .avatar-stage.listening .aura-ring {
+    border-color: rgba(239, 68, 68, 0.75);
+    animation: listenPulse 1.1s ease-out infinite;
+  }
+  @keyframes listenPulse {
+    0% { transform: scale(0.98); opacity: 0.85; }
+    100% { transform: scale(1.16); opacity: 0; }
+  }
+
+  .portrait-frame {
+    position: relative;
+    width: 214px;
+    height: 214px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3.5px solid var(--accent);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.65), 0 0 28px rgba(245, 183, 0, 0.22);
+    will-change: transform;
+    background: #111;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 50% 60%;
+    will-change: transform;
+    display: block;
+  }
+  /* subtle warm studio light sheen moving gently across portrait */
+  .portrait-sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 55%);
+    pointer-events: none;
+  }
+  /* subtle animated voice lip-activity bar overlay at bottom edge of circle */
+  .voice-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 11, 16, 0.82);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fde68a;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+  }
+
+  #voiceWave {
+    width: 100%;
+    max-width: 340px;
+    height: 36px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* 💬 ซับไตเติลคำตอบสดใต้หน้า นายกอง สุข */
+  .subtitle-card {
+    width: 100%;
+    background: rgba(9, 13, 20, 0.88);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px;
+    padding: 12px 14px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .sub-speaker {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sub-text {
+    font-size: 14px;
+    line-height: 1.56;
+    color: #f3f4f6;
+    white-space: pre-line;
+  }
+  .sub-action {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  /* 🎙️ ปุ่มพูดคุยโต้ตอบด้วยเสียง + พิมพ์ถาม */
+  .talk-controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mic-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .mic-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #041d15;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+  }
+  .mic-btn.recording {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+  }
+  .stop-btn {
+    background: var(--surface-2);
+    color: #e5e7eb;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ask-form {
+    display: flex;
+    gap: 8px;
+  }
+  .ask-input {
+    flex: 1;
+    background: #0a0e16;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .send-btn {
+    background: var(--accent);
+    color: #111318;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: var(--surface-2);
+    color: #e5e7eb;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: #fef08a; }
+
+  .voice-opts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  body.live-mode .persona-tabs,
+  body.live-mode .chips,
+  body.live-mode .voice-opts {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <main class="stage-shell">
+    <!-- 4 บทบาทของ นายกอง สุข -->
+    <section class="persona-tabs" aria-label="เลือกบทบาทของ นายกอง สุข">
+      <button class="p-btn active" data-persona="worker" type="button">
+        <img src="./naikongsuk_worker.jpg" alt="คนแรงงาน" onerror="this.src='./naikongsuk_worker.jpg'">
+        <span>👷 คนแรงงาน</span>
+      </button>
+      <button class="p-btn" data-persona="farmer" type="button">
+        <img src="./naikongsuk_avatar.jpg" alt="เกษตรกร" onerror="this.src='./naikongsuk_avatar.jpg'">
+        <span>🍄 เกษตรกร</span>
+      </button>
+      <button class="p-btn" data-persona="trader" type="button">
+        <img src="./naikongsuk_trader.jpg" alt="เทรดเดอร์" onerror="this.src='./naikongsuk_trader.jpg'">
+        <span>📈 เทรดเดอร์</span>
+      </button>
+      <button class="p-btn" data-persona="dj90s" type="button">
+        <img src="./naikongsuk_dj90s.jpg" alt="ดีเจ 90s" onerror="this.src='./naikongsuk_dj90s.jpg'">
+        <span>🎧 ดีเจ 90s</span>
+      </button>
+    </section>
+
+    <!-- เวทีตัวตนเคลื่อนไหว + พูดคุย -->
+    <section class="avatar-stage" id="avatarStage">
+      <div class="stage-top">
+        <div class="state-pill" id="statePill"><span class="state-dot"></span><span id="stateText">พร้อมคุยโต้ตอบ</span></div>
+        <button class="mode-btn" id="liveModeBtn" type="button">โหมดไลฟ์เต็มจอ</button>
+      </div>
+
+      <div class="portrait-rig">
+        <div class="aura-ring" id="aura1"></div>
+        <div class="aura-ring r2" id="aura2"></div>
+        <div class="portrait-frame" id="portraitFrame">
+          <img id="avatarImg" src="./naikongsuk_worker.jpg" alt="นายกอง สุข" onerror="this.src='./naikongsuk_worker.jpg'">
+          <div class="portrait-sheen"></div>
+        </div>
+        <div class="voice-badge" id="personaBadge">👷 นายกอง สุข • คนแรงงาน</div>
+      </div>
+
+      <canvas id="voiceWave" width="340" height="36"></canvas>
+
+      <div class="subtitle-card">
+        <div class="sub-speaker">
+          <span id="subHeader">นายกอง สุข กำลังรอฟังคำถามครับ</span>
+          <span id="voiceInfo" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6ee7b7;">TH VOICE</span>
+        </div>
+        <div class="sub-text" id="subText">สวัสดีครับ ผม "นายกอง สุข" กดปุ่มไมค์สีเขียวพูดถามด้วยเสียงได้เลย หรือแตะคำถามด่วนด้านล่าง ผมตอบให้ทันทีทั้งเสียงและตัวหนังสือครับ 🫡</div>
+        <div class="sub-action" id="subAction"></div>
+      </div>
+    </section>
+
+    <!-- แผงพูดคุยโต้ตอบด้วยเสียง + พิมพ์ถาม -->
+    <section class="talk-controls">
+      <div class="mic-row">
+        <button class="mic-btn" id="micBtn" type="button">🎙️ กดพูดคุยกับ นายกอง สุข</button>
+        <button class="stop-btn" id="stopBtn" type="button">⏹ หยุดพูด</button>
+      </div>
+
+      <form class="ask-form" id="askForm">
+        <input class="ask-input" id="askInput" type="text" placeholder="หรือพิมพ์คำถามคุยกับ นายกอง สุข ที่นี่..." autocomplete="off">
+        <button class="send-btn" type="submit">ส่งคุย</button>
+      </form>
+
+      <div class="chips" id="quickChips"></div>
+
+      <div class="voice-opts">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#e5e7eb;">
+          <input id="ttsEnable" type="checkbox" checked> 🔊 ตอบกลับด้วยเสียงพูดภาษาไทย
+        </label>
+        <span id="micSupportHint">กำลังตรวจไมโครโฟน...</span>
+      </div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const isLocal = (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+  const assetPath = fn => isLocal ? ('/assets/' + fn) : ('./' + fn);
+
+  const PERSONAS = {
+    worker: {
+      name: 'นายกอง สุข • คนแรงงาน',
+      badge: '👷 นายกอง สุข • คนแรงงาน',
+      avatar: 'naikongsuk_worker.jpg',
+      accent: '#f5b700',
+      greeting: 'สวัสดีครับพี่น้องแรงงานทุกคน! ผม นายกอง สุข ในบทบาทคนแรงงาน ถามเรื่องประกันสังคม 2569 ลาคลอด 120 วัน สิทธิคุณพ่อ 15 วัน ค่าชดเชยเลิกจ้าง หรือ OT ได้เลยครับ 🫡',
+      chips: [
+        'ลาคลอดได้กี่วัน คุณพ่อลาได้ไหม',
+        'ประกันสังคม 2569 หักเท่าไหร่',
+        'โดนเลิกจ้างได้ค่าชดเชยกี่วัน',
+        'ไม่ผ่านโปร 120 วันได้ชดเชยไหม',
+        'บำนาญชราภาพ 55 ปีคิดยังไง'
+      ],
+      cta: [
+        { label: '🧮 เครื่องคิดเลข 5-in-1', href: './welfare.html' },
+        { label: '📻 เปิดห้องไลฟ์สด 24 ชม.', href: './welfare_live.html' }
+      ]
+    },
+    farmer: {
+      name: 'นายกอง สุข • เกษตรกรฟาร์มเห็ด',
+      badge: '🍄 นายกอง สุข • ฟาร์มเห็ดคำกอง',
+      avatar: 'naikongsuk_avatar.jpg',
+      accent: '#10b981',
+      greeting: 'สวัสดีครับ ผม นายกอง สุข เจ้าของฟาร์มเห็ดคำกองครับ อยากถามเรื่องเห็ดหลินจืออบแห้งแท้ วิธีต้มดื่มบำรุงร่างกาย หรือวิธีสั่งตรงจากฟาร์ม คุยกับผมได้เลยครับ 🍄',
+      chips: [
+        'เห็ดหลินจืออบแห้งฟาร์มคำกองดียังไง',
+        'เห็ดหลินจือต้มกินยังไง',
+        'สั่งเห็ดหลินจือยังไง ราคาเท่าไหร่',
+        'มีของเกษตรหรือโซลาร์แนะนำไหม'
+      ],
+      cta: [
+        { label: '🛒 ดูร้านค้ากองสุข', href: './shop.html' },
+        { label: '💬 แอด LINE @val8437d', href: 'https://line.me/R/ti/p/@val8437d', external: true }
+      ]
+    },
+    trader: {
+      name: 'นายกอง สุข • เทรดเดอร์ MT5',
+      badge: '📈 นายกอง สุข • เทรดเดอร์ MT5',
+      avatar: 'naikongsuk_trader.jpg',
+      accent: '#38bdf8',
+      greeting: 'สวัสดีครับ ผม นายกอง สุข สายระบบเทรด MT5 ครับ ผมยึดหลักตรงไปตรงมา ไม่ขายฝัน โชว์ผลทดสอบข้อมูลราคาตลาดจริงทั้งบวกและลบ อยากรู้เรื่อง Kongsuk EA Suite ถามมาได้เลยครับ 📈',
+      chips: [
+        'Kongsuk EA Suite มีกี่ตัว เทรดคู่อะไร',
+        'ผลทดสอบทองคำ GOLD กับ EURUSD เป็นยังไง',
+        'AstroTradingEA v2 คืออะไร',
+        'การเทรดมีความเสี่ยงไหม สั่งซื้อยังไง'
+      ],
+      cta: [
+        { label: '📊 ดูตารางผลทดสอบจริง', href: './ea.html' },
+        { label: '💬 พิมพ์ EA01 ทาง LINE', href: 'https://line.me/R/ti/p/@val8437d', external: true }
+      ]
+    },
+    dj90s: {
+      name: 'ดีเจ นายกอง สุข • วิทยุยุค 90',
+      badge: '🎧 ดีเจ นายกอง สุข • 90s FM',
+      avatar: 'naikongsuk_dj90s.jpg',
+      accent: '#f97316',
+      greeting: 'สวัสดีครับชาว 90s ทุกคน! ดีเจ นายกอง สุข ประจำหน้าไมค์ กองสุข 90s FM ครับ เหนื่อยจากงานมาพักหูฟังเพลงยุค 90 ฟรีไม่มีโฆษณา หรือคุยเล่นคลายเครียดกับดีเจได้เลยครับ 🎧',
+      chips: [
+        'แนะนำคลื่นวิทยุ 90s หน่อย',
+        'ทำงานเหนื่อยจัง ขอกำลังใจหน่อย',
+        'เปิดเพลง MP3 ของตัวเองในวิทยุได้ไหม',
+        'มีไลฟ์สดตอบกฎหมายแรงงานด้วยเหรอ'
+      ],
+      cta: [
+        { label: '📻 เปิดฟัง กองสุข 90s FM', href: './radio90s.html' },
+        { label: '🔮 ดูดวงสามประสานฟรี', href: './horoscope.html' }
+      ]
+    }
+  };
+
+  // ความรู้เฉพาะของอีก 3 บทบาท (ตรงไปตรงมา ไม่มีข้อมูลปลอม)
+  const EXTRA_KB = [
+    {
+      persona: 'farmer',
+      keywords: ['หลินจือ', 'เห็ด', 'ฟาร์ม', 'คำกอง', 'สรรพคุณ', 'ดียังไง'],
+      answer: 'เห็ดหลินจืออบแห้งของฟาร์มเห็ดคำกอง ผมเพาะเองเก็บเองจากโรงเรือน อบแห้งสะอาด ไม่มีสารกันเสีย เหมาะสำหรับต้มดื่มบำรุงร่างกาย พักผ่อนดีขึ้น และดูแลสุขภาพคนทำงานครับ กดดูรายละเอียดหรือทัก LINE @val8437d พิมพ์ FARM01 ได้เลยครับ'
+    },
+    {
+      persona: 'farmer',
+      keywords: ['ต้ม', 'กินยังไง', 'ชง', 'วิธี'],
+      answer: 'วิธีต้มเห็ดหลินจืออบแห้งง่ายมากครับ ใช้เห็ดฝาน 3–5 ชิ้น ล้างน้ำสะอาด ต้มในน้ำ 1 ลิตร ไฟอ่อนประมาณ 15–20 นาที ดื่มอุ่นๆ หรือแช่เย็นจิบแทนน้ำได้ทั้งวัน เติมน้ำผึ้งหรือพุทราจีนนิดหน่อยจะหอมละมุนมากครับ'
+    },
+    {
+      persona: 'farmer',
+      keywords: ['สั่ง', 'ราคา', 'ซื้อ', 'โซลาร์', 'เกษตร'],
+      answer: 'สั่งเห็ดหลินจืออบแห้งแท้จากฟาร์มคำกอง หรือดูสินค้าเกษตร-โซลาร์คัดพิเศษที่ผมเลือกเอง กดที่ปุ่ม "ดูร้านค้ากองสุข" ด้านล่าง หรือทักตรงทาง LINE @val8437d ได้เลยครับ ส่งตรงจากฟาร์มถึงหน้าบ้าน'
+    },
+    {
+      persona: 'trader',
+      keywords: ['ea', 'กี่ตัว', 'คู่อะไร', 'suite', 'บอท'],
+      answer: 'Kongsuk EA Suite คัดบอท MT5 มาให้ครบ 5 ตัวในชุดเดียวครับ แยกตามนิสัยคู่เงินจริงคือ สายทองคำ GOLD (MultiStrategy + MA Crossover) และสาย EURUSD (MACD Cross + RSI Oversold) พร้อมแถม AstroTradingEA v2 ระบบโหราศาสตร์ 3 ประสานครับ'
+    },
+    {
+      persona: 'trader',
+      keywords: ['ผลทดสอบ', 'backtest', 'gold', 'eurusd', 'กำไร'],
+      answer: 'ผลทดสอบบนข้อมูลราคาตลาดจริง Yahoo Finance (ทุนจำลอง 10,000 ดอลลาร์ เสี่ยง 1% ต่อไม้ หักสเปรดแล้ว): ทองคำ GOLD H1 ตัว MultiStrategy ทำได้ +6.91% (DD 4.96%) ส่วน EURUSD H1 ตัว MACD Cross ทำได้ +16.92% (PF 2.14, DD 2.97%) ดูตารางเต็มทั้งตัวบวกและตัวลบได้ที่หน้า Kongsuk EA Suite ครับ'
+    },
+    {
+      persona: 'trader',
+      keywords: ['astro', 'โหราศาสตร์', 'ดวง'],
+      answer: 'AstroTradingEA v2 เป็นซอฟต์แวร์วิเคราะห์จังหวะตลาดบน MT5 ที่ผสานแนวคิดโหราศาสตร์ไทย จีน และตะวันตก แถมให้ฟรีในชุด Kongsuk EA Suite สำหรับคนที่อยากทดลองใช้งานบนบัญชีเดโมก่อนครับ'
+    },
+    {
+      persona: 'trader',
+      keywords: ['เสี่ยง', 'สั่งซื้อ', 'ซื้อขาด', 'ราคา'],
+      answer: 'ผมพูดตรงๆ เสมอครับ การเทรด Forex และทองคำมีความเสี่ยงสูง ผลทดสอบย้อนหลังไม่ได้การันตีอนาคต แนะนำให้รันทดสอบบนบัญชีเดโมก่อนเสมอ ชุดนี้จำหน่ายเป็นซอฟต์แวร์เครื่องมือซื้อขาด สอบถามทาง LINE @val8437d พิมพ์ EA01 ได้เลยครับ'
+    },
+    {
+      persona: 'dj90s',
+      keywords: ['คลื่น', 'วิทยุ', '90', 'เพลง', 'แนะนำ'],
+      answer: 'กองสุข 90s FM มี 4 คลื่นให้เลือกฟรี 24 ชม. ไม่มีโฆษณาครับ: 90.5 FM ยุค 90 โรแมนติก, 94.0 FM ซิตี้ป๊อปกลางคืน, 98.5 FM คาเฟ่เทปคาสเซ็ตต์ และ 102.5 FM เอาไฟล์ MP3 ในเครื่องพี่มาเปิดวนได้เลยครับ'
+    },
+    {
+      persona: 'dj90s',
+      keywords: ['เหนื่อย', 'กำลังใจ', 'ท้อ', 'สู้', 'เครียด'],
+      answer: 'พักหายใจลึกๆ ก่อนนะครับคนเก่ง วันนี้พี่ทำเต็มที่แล้ว อย่าลืมดูแลสุขภาพ กินข้าวให้ตรงเวลา เปิดเพลงยุค 90 ฟังเบาๆ ให้ใจเย็นลง พรุ่งนี้ค่อยลุยต่อ นายกอง สุข เป็นกำลังใจให้เสมอครับ 🫡'
+    },
+    {
+      persona: 'dj90s',
+      keywords: ['mp3', 'ไฟล์', 'เปิดเพลง'],
+      answer: 'ได้แน่นอนครับ! เข้าไปที่หน้า กองสุข 90s FM แล้วกดปุ่ม "+ เลือก MP3" ที่ช่อง 102.5 FM เลือกไฟล์เพลงจากเครื่องพี่ได้เลย เล่นวนต่อเนื่องพร้อมตลับเทปหมุนและโหมดไลฟ์ TikTok ได้ทันทีครับ'
+    },
+    {
+      persona: 'dj90s',
+      keywords: ['ไลฟ์', 'แรงงาน', 'สวัสดิการ'],
+      answer: 'มีครับ! ตอนนี้เรามีห้องส่ง "กองสุข แรงงาน LIVE FM" ที่เปิดไลฟ์สด 24 ชม. ตอบสวัสดิการแรงงานและประกันสังคม 2569 แบบวิทยุ 90s เลยครับ แตะสลับไปร่าง "คนแรงงาน" ด้านบนแล้วคุยต่อได้ทันที'
+    }
+  ];
+
+  let laborKB = [];
+  let currentPersona = 'worker';
+  let isSpeaking = false;
+  let isListening = false;
+  let speakEnergy = 0;
+  let recognition = null;
+
+  // DOM refs
+  const avatarStage = document.getElementById('avatarStage');
+  const statePill = document.getElementById('statePill');
+  const stateText = document.getElementById('stateText');
+  const portraitFrame = document.getElementById('portraitFrame');
+  const avatarImg = document.getElementById('avatarImg');
+  const aura1 = document.getElementById('aura1');
+  const aura2 = document.getElementById('aura2');
+  const personaBadge = document.getElementById('personaBadge');
+  const subHeader = document.getElementById('subHeader');
+  const subText = document.getElementById('subText');
+  const subAction = document.getElementById('subAction');
+  const quickChips = document.getElementById('quickChips');
+  const micBtn = document.getElementById('micBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const askForm = document.getElementById('askForm');
+  const askInput = document.getElementById('askInput');
+  const ttsEnable = document.getElementById('ttsEnable');
+  const micSupportHint = document.getElementById('micSupportHint');
+  const liveModeBtn = document.getElementById('liveModeBtn');
+  const pBtns = Array.from(document.querySelectorAll('.p-btn'));
+  const waveCanvas = document.getElementById('voiceWave');
+  const wCtx = waveCanvas.getContext('2d');
+
+  function setStatus(mode, label) {
+    isSpeaking = (mode === 'speaking');
+    isListening = (mode === 'listening');
+    avatarStage.classList.toggle('speaking', isSpeaking);
+    avatarStage.classList.toggle('listening', isListening);
+    statePill.className = 'state-pill' + (mode === 'idle' ? '' : (' ' + mode));
+    stateText.textContent = label;
+  }
+
+  function renderCTA(items) {
+    subAction.innerHTML = '';
+    (items || []).forEach(c => {
+      const a = document.createElement('a');
+      a.className = 'sub-link';
+      a.href = c.href;
+      a.textContent = c.label;
+      if (c.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      subAction.appendChild(a);
+    });
+  }
+
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_e) {}
+    }
+    if (isSpeaking) setStatus('idle', 'พร้อมคุยโต้ตอบ');
+  }
+
+  function speakText(text) {
+    stopSpeaking();
+    if (!ttsEnable.checked || !('speechSynthesis' in window)) {
+      // แอนิเมชันพูดจำลองสั้นๆ แม้ปิดเสียง
+      setStatus('speaking', 'กำลังตอบ (โหมดเงียบ)');
+      setTimeout(() => { if (isSpeaking) setStatus('idle', 'พร้อมคุยโต้ตอบ'); }, 2200);
+      return;
+    }
+    try {
+      const clean = String(text || '').replace(/[•*#🫡🍄📈🎧👷]/g, ' ').replace(/\n+/g, ' ').slice(0, 650);
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'th-TH';
+      u.rate = 1.02;
+      u.pitch = 0.96;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const thVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('th'));
+      if (thVoice) u.voice = thVoice;
+
+      u.onstart = () => setStatus('speaking', 'กำลังพูดตอบ...');
+      u.onend = () => setStatus('idle', 'พร้อมคุยโต้ตอบ');
+      u.onerror = () => setStatus('idle', 'พร้อมคุยโต้ตอบ');
+      setStatus('speaking', 'กำลังพูดตอบ...');
+      window.speechSynthesis.speak(u);
+    } catch (_e) {
+      setStatus('idle', 'พร้อมคุยโต้ตอบ');
+    }
+  }
+
+  function findReply(query) {
+    const q = String(query || '').trim().toLowerCase();
+    // 1. เช็กคำทักทายทั่วไป
+    if (/^(สวัสดี|หวัดดี|ดีครับ|ดีจ้า|ฮัลโหล|ชื่ออะไร|คุณคือใคร)/.test(q)) {
+      return {
+        header: `${PERSONAS[currentPersona].name} ทักทายครับ`,
+        text: PERSONAS[currentPersona].greeting,
+        cta: PERSONAS[currentPersona].cta
+      };
+    }
+
+    // 2. ค้นหาในฐานความรู้กฎหมายแรงงาน 2569 (15 หัวข้อ)
+    let bestLabor = null, bestLaborSc = 0;
+    for (const item of laborKB) {
+      let sc = 0;
+      if (item.title.toLowerCase().includes(q) && q.length >= 2) sc += 12;
+      for (const kw of (item.keywords || [])) {
+        if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length);
+      }
+      if (sc > bestLaborSc) { bestLaborSc = sc; bestLabor = item; }
+    }
+
+    // 3. ค้นหาในฐานความรู้เกษตร / เทรด / ดีเจ 90s
+    let bestExtra = null, bestExtraSc = 0;
+    for (const item of EXTRA_KB) {
+      let sc = 0;
+      for (const kw of item.keywords) {
+        if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length) + (item.persona === currentPersona ? 4 : 0);
+      }
+      if (sc > bestExtraSc) { bestExtraSc = sc; bestExtra = item; }
+    }
+
+    if (bestLaborSc >= bestExtraSc && bestLaborSc > 0) {
+      if (currentPersona !== 'worker') switchPersona('worker', true);
+      return {
+        header: `👷 นายกอง สุข ตอบ: ${bestLabor.title}`,
+        text: `${bestLabor.answer}\n\n📌 อ้างอิง: ${bestLabor.ref}`,
+        cta: PERSONAS.worker.cta
+      };
+    }
+
+    if (bestExtraSc > 0) {
+      if (currentPersona !== bestExtra.persona) switchPersona(bestExtra.persona, true);
+      return {
+        header: `${PERSONAS[bestExtra.persona].badge} ตอบคำถาม`,
+        text: bestExtra.answer,
+        cta: PERSONAS[bestExtra.persona].cta
+      };
+    }
+
+    return {
+      header: `${PERSONAS[currentPersona].badge} รับทราบครับ`,
+      text: `เรื่อง "${query}" ผมยังไม่มีข้อมูลเฉพาะเจาะจงในหัวข้อนี้ครับ ลองแตะปุ่มคำถามด่วนด้านล่าง หรือทักคุยตรงกับผมทาง LINE @val8437d ได้เลย (ถ้าเป็นเรื่องแรงงานด่วน โทรฟรี 1506 หรือ 1546 ครับ)`,
+      cta: PERSONAS[currentPersona].cta
+    };
+  }
+
+  function handleUserQuery(query) {
+    const clean = String(query || '').trim();
+    if (!clean) return;
+    const reply = findReply(clean);
+    subHeader.textContent = reply.header;
+    subText.textContent = reply.text;
+    renderCTA(reply.cta);
+    speakText(reply.text);
+  }
+
+  function switchPersona(key, silent) {
+    if (!PERSONAS[key]) return;
+    currentPersona = key;
+    const p = PERSONAS[key];
+    document.documentElement.style.setProperty('--accent', p.accent);
+    avatarImg.src = assetPath(p.avatar);
+    avatarImg.onerror = () => { avatarImg.src = './' + p.avatar; };
+    personaBadge.textContent = p.badge;
+    pBtns.forEach(b => b.classList.toggle('active', b.dataset.persona === key));
+
+    quickChips.innerHTML = '';
+    p.chips.forEach(txt => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.type = 'button';
+      b.textContent = txt;
+      b.addEventListener('click', () => handleUserQuery(txt));
+      quickChips.appendChild(b);
+    });
+
+    if (!silent) {
+      subHeader.textContent = p.name;
+      subText.textContent = p.greeting;
+      renderCTA(p.cta);
+      speakText(p.greeting);
+    }
+  }
+
+  // 🕺 เอนจินแอนิเมชัน 60fps (หายใจ โยกหัวเบาๆ เด้งตามจังหวะพูด + คลื่นเสียง)
+  function animateStage(ts) {
+    requestAnimationFrame(animateStage);
+    const t = ts * 0.001;
+
+    // Smooth energy target
+    const targetEnergy = isSpeaking
+      ? (0.45 + 0.55 * Math.abs(Math.sin(t * 9.5) * Math.cos(t * 4.2)))
+      : (isListening ? (0.35 + 0.25 * Math.sin(t * 6)) : 0.05);
+    speakEnergy += (targetEnergy - speakEnergy) * 0.18;
+
+    // 1. หายใจ & ขยับหัวอย่างเป็นธรรมชาติ
+    const breathe = 1.02 + Math.sin(t * 1.6) * 0.014 + (isSpeaking ? speakEnergy * 0.025 : 0);
+    const swayX = Math.sin(t * 0.9) * 2.2 + (isSpeaking ? Math.sin(t * 5.2) * 1.6 : 0);
+    const swayY = Math.cos(t * 1.6) * 1.8 - (isSpeaking ? speakEnergy * 3.5 : 0);
+    const tiltDeg = Math.sin(t * 0.75) * 1.3 + (isListening ? 2.2 : (isSpeaking ? Math.sin(t * 4.1) * 1.5 : 0));
+
+    avatarImg.style.transform = `translate(${swayX.toFixed(2)}px, ${swayY.toFixed(2)}px) scale(${breathe.toFixed(4)}) rotate(${tiltDeg.toFixed(2)}deg)`;
+    portraitFrame.style.transform = `translateY(${(Math.sin(t * 1.4) * 1.8).toFixed(2)}px)`;
+
+    // 2. วงออร่าขยับตามเสียงพูด
+    if (!isListening) {
+      aura1.style.transform = `scale(${(1 + speakEnergy * 0.11).toFixed(3)})`;
+      aura1.style.opacity = (0.35 + speakEnergy * 0.55).toFixed(2);
+      aura2.style.transform = `scale(${(1 + speakEnergy * 0.18).toFixed(3)})`;
+      aura2.style.opacity = (0.18 + speakEnergy * 0.42).toFixed(2);
+    }
+
+    // 3. วาดคลื่นเสียง 30 แท่งด้านล่างหน้า นายกอง สุข
+    const w = waveCanvas.width, h = waveCanvas.height;
+    wCtx.clearRect(0, 0, w, h);
+    const bars = 30, gap = 4, bw = (w - gap * (bars - 1)) / bars;
+    const accentColor = isListening ? '#ef4444' : PERSONAS[currentPersona].accent;
+    for (let i = 0; i < bars; i++) {
+      const centerWeight = 1 - Math.abs((i - bars / 2) / (bars / 2));
+      const wave = Math.abs(Math.sin(t * (isSpeaking ? 11 : 3.2) + i * 0.48));
+      const barH = Math.max(3, (3 + wave * (h - 6) * centerWeight * (isSpeaking || isListening ? (0.45 + speakEnergy) : 0.18)));
+      const y = (h - barH) / 2;
+      wCtx.fillStyle = accentColor;
+      wCtx.globalAlpha = isSpeaking || isListening ? 0.92 : 0.4;
+      wCtx.fillRect(i * (bw + gap), y, bw, barH);
+    }
+    wCtx.globalAlpha = 1;
+  }
+
+  // 🎙️ ระบบรับเสียงพูดภาษาไทยจริง (Web Speech API)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec) {
+    micSupportHint.textContent = '✅ เบราว์เซอร์รองรับสั่งคุยด้วยเสียงไทย';
+    recognition = new SpeechRec();
+    recognition.lang = 'th-TH';
+    recognition.interimResults = true;
+    recognition.continuous = false;
+
+    recognition.onstart = () => {
+      stopSpeaking();
+      micBtn.classList.add('recording');
+      micBtn.textContent = '🔴 กำลังฟังเสียงพี่พูด...';
+      setStatus('listening', 'กำลังฟังเสียง...');
+    };
+    recognition.onresult = (ev) => {
+      let transcript = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        transcript += ev.results[i][0].transcript;
+      }
+      askInput.value = transcript;
+      if (ev.results[ev.results.length - 1].isFinal) {
+        const finalText = transcript.trim();
+        askInput.value = '';
+        handleUserQuery(finalText);
+      }
+    };
+    recognition.onerror = (ev) => {
+      micBtn.classList.remove('recording');
+      micBtn.textContent = '🎙️ กดพูดคุยกับ นายกอง สุข';
+      setStatus('idle', 'พร้อมคุยโต้ตอบ');
+      if (ev.error === 'not-allowed') {
+        micSupportHint.textContent = '⚠️ กรุณากดอนุญาตไมโครโฟน หรือพิมพ์ถามด้านล่างแทนครับ';
+      }
+    };
+    recognition.onend = () => {
+      micBtn.classList.remove('recording');
+      micBtn.textContent = '🎙️ กดพูดคุยกับ นายกอง สุข';
+      if (isListening) setStatus('idle', 'พร้อมคุยโต้ตอบ');
+    };
+  } else {
+    micSupportHint.textContent = 'ℹ️ เบราว์เซอร์นี้ไม่รองรับไมค์อัตโนมัติ (พิมพ์ถามหรือแตะปุ่มได้ทันที)';
+  }
+
+  micBtn.addEventListener('click', () => {
+    if (!recognition) {
+      askInput.focus();
+      return;
+    }
+    if (isListening) {
+      try { recognition.stop(); } catch (_e) {}
+    } else {
+      try { recognition.start(); } catch (_e) {}
+    }
+  });
+
+  stopBtn.addEventListener('click', () => {
+    stopSpeaking();
+    if (recognition && isListening) {
+      try { recognition.stop(); } catch (_e) {}
+    }
+  });
+
+  askForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = askInput.value;
+    askInput.value = '';
+    handleUserQuery(q);
+  });
+
+  pBtns.forEach(btn => btn.addEventListener('click', () => switchPersona(btn.dataset.persona, false)));
+  liveModeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('live-mode');
+    liveModeBtn.textContent = on ? 'ออกโหมดไลฟ์' : 'โหมดไลฟ์เต็มจอ';
+  });
+
+  fetch('./labor_welfare_kb.json')
+    .then(r => r.json())
+    .then(d => { laborKB = Array.isArray(d) ? d : []; })
+    .catch(() => {});
+
+  switchPersona('worker', true);
+  renderCTA(PERSONAS.worker.cta);
+  requestAnimationFrame(animateStage);
+})();
+</script>
+<script src="./kongsuk-ecosystem.js" data-app="talk" data-mode="public"></script>
+</body>
+</html>
