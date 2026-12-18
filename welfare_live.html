@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>กองสุข แรงงาน LIVE FM — ดีเจ นายกอง สุข ไลฟ์สดตอบสวัสดิการแรงงาน 24 ชม.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chassis: #14161b;
+    --faceplate: #21262e;
+    --faceplate-hi: #2b323d;
+    --glass: #080d0b;
+    --amber: #f5a623;
+    --mint: #38e8b0;
+    --ivory: #efe6d0;
+    --live-red: #e53935;
+    --muted: #98a2b3;
+    --border-light: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 0%, #1d2d2a 0%, #101217 65%, #090a0d 100%);
+    color: #f2f4f7;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+  }
+
+  body.live-mode {
+    padding: 0;
+    background: #080a0e;
+  }
+
+  /* 📻 ตัวเครื่อง Studio Talk-Radio Hi-Fi สไตล์เดียวกับ กองสุข 90s FM */
+  .receiver {
+    width: 100%;
+    max-width: 440px;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+      linear-gradient(180deg, var(--faceplate-hi) 0%, var(--faceplate) 40%, var(--chassis) 100%);
+    border-radius: 22px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -2px 0 rgba(0,0,0,0.6);
+    padding: 16px 16px 18px;
+    position: relative;
+  }
+
+  body.live-mode .receiver {
+    max-width: 430px;
+    min-height: 100dvh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 18px 155px; /* Safe Zone แชท TikTok / FB LIVE ด้านล่าง */
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .dj-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid var(--amber);
+    flex-shrink: 0;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .receiver.speaking .dj-avatar {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 4px rgba(56, 232, 176, 0.28), 0 0 18px rgba(56, 232, 176, 0.55);
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(229, 57, 53, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(229, 57, 53, 0.35);
+    margin-bottom: 2px;
+  }
+
+  .live-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #522020;
+    display: inline-block;
+  }
+
+  .receiver.playing .live-led {
+    background: var(--live-red);
+    box-shadow: 0 0 10px var(--live-red);
+    animation: pulseLed 1.3s ease-in-out infinite;
+  }
+
+  @keyframes pulseLed {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .brand .sub {
+    font-size: 11px;
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  .mode-btn {
+    background: #171a20;
+    color: #e4e7ec;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* 📺 จอ VFD เรืองแสง + คลื่นเสียงสด */
+  .vfd-screen {
+    background: var(--glass);
+    border-radius: 14px;
+    padding: 12px 13px;
+    border: 2px solid #060807;
+    box-shadow: inset 0 4px 16px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+    margin-bottom: 12px;
+  }
+
+  .vfd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .freq-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--mint);
+    text-shadow: 0 0 12px rgba(56, 232, 176, 0.45);
+  }
+
+  .freq-readout small {
+    font-size: 11px;
+    color: rgba(56, 232, 176, 0.75);
+    margin-left: 3px;
+  }
+
+  .clock-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    text-shadow: 0 0 8px rgba(245, 166, 35, 0.4);
+  }
+
+  #spectrum {
+    width: 100%;
+    height: 54px;
+    display: block;
+    border-radius: 6px;
+    background: rgba(56, 232, 176, 0.03);
+    margin-bottom: 8px;
+  }
+
+  /* 📢 บอร์ดข่าว/คำตอบสดสำหรับคนดูไลฟ์ (อ่านง่ายแม้มือถือปิดเสียง) */
+  .onair-board {
+    background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(245, 166, 35, 0.08));
+    border: 1px solid rgba(56, 232, 176, 0.28);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+
+  .onair-board.caller {
+    background: linear-gradient(160deg, rgba(229, 57, 53, 0.22), rgba(245, 166, 35, 0.14));
+    border-color: rgba(245, 166, 35, 0.65);
+  }
+
+  .board-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mint);
+    margin-bottom: 6px;
+  }
+
+  .onair-board.caller .board-meta {
+    color: #fde68a;
+  }
+
+  .board-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.32;
+    margin-bottom: 8px;
+  }
+
+  .board-body {
+    font-size: 13.5px;
+    line-height: 1.56;
+    color: #e5e7eb;
+    white-space: pre-line;
+    max-height: 225px;
+    overflow-y: auto;
+  }
+
+  .board-ref {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    color: #6ee7b7;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .prog-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--mint), var(--amber));
+    transition: width 0.25s linear;
+  }
+
+  .status-strip {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #9bb5aa;
+  }
+
+  /* 🎛️ ปุ่มเลือกคลื่นรายการ 4 ช่อง */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .preset-btn {
+    background: linear-gradient(180deg, #2b303b 0%, #1c2028 100%);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-bottom: 3px solid #0e1015;
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: left;
+    color: #d0d5dd;
+    cursor: pointer;
+    position: relative;
+    font-family: inherit;
+  }
+
+  .preset-btn .led {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3a3f4a;
+  }
+
+  .preset-btn.active {
+    border-color: rgba(245, 166, 35, 0.55);
+    color: #fff;
+  }
+
+  .preset-btn.active .led {
+    background: var(--mint);
+    box-shadow: 0 0 8px var(--mint);
+  }
+
+  .preset-freq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .preset-name {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* 🎙️ ปุ่มควบคุมไลฟ์ */
+  .controls {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .play-btn {
+    background: linear-gradient(180deg, #f8b739 0%, #d48914 100%);
+    color: #161209;
+    border: none;
+    border-bottom: 3px solid #8c5607;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .receiver.playing .play-btn {
+    background: linear-gradient(180deg, #38e8b0 0%, #15a87a 100%);
+    border-bottom-color: #0b6347;
+    color: #051c14;
+  }
+
+  .sec-btn {
+    background: linear-gradient(180deg, #2d333f 0%, #1d212a 100%);
+    color: #f2f4f7;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 3px solid #0e1015;
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    min-width: 90px;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+
+  /* 🔴 สายหน้าไมค์: พิมพ์คำถามจากแชทไลฟ์เพื่อแทรกตอบทันที */
+  .caller-box {
+    background: rgba(245, 166, 35, 0.08);
+    border: 1px dashed rgba(245, 166, 35, 0.4);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .caller-box label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fde68a;
+    margin-bottom: 6px;
+  }
+
+  .caller-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .caller-input {
+    flex: 1;
+    background: #0b0e14;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .caller-btn {
+    background: var(--live-red);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .quick-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .quick-links a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(56, 232, 176, 0.1);
+    color: #6ee7b7;
+    border: 1px solid rgba(56, 232, 176, 0.3);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-weight: 700;
+  }
+
+  .live-footer {
+    display: none;
+    text-align: center;
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(245, 166, 35, 0.12);
+    border: 1px solid rgba(245, 166, 35, 0.32);
+    font-size: 12.5px;
+    color: #fef08a;
+    line-height: 1.45;
+  }
+
+  body.live-mode .presets,
+  body.live-mode .controls,
+  body.live-mode .slider-row,
+  body.live-mode .quick-links {
+    display: none;
+  }
+
+  body.live-mode .live-footer {
+    display: block;
+  }
+
+  body.live-mode .caller-box {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    padding: 8px;
+  }
+</style>
+</head>
+<body>
+  <main class="receiver" id="receiver">
+    <header class="top-bar">
+      <div class="brand">
+        <img class="dj-avatar" src="./naikongsuk_avatar.jpg" alt="ดีเจ นายกอง สุข" onerror="this.src='./naikongsuk_avatar.jpg'">
+        <div style="min-width:0;">
+          <div class="live-pill"><span class="live-led"></span><span id="liveBadge">STANDBY</span></div>
+          <h1>กองสุข แรงงาน LIVE FM</h1>
+          <div class="sub">🎙️ ดีเจ นายกอง สุข • สวัสดิการแรงงาน 2569</div>
+        </div>
+      </div>
+      <button class="mode-btn" id="liveModeBtn" type="button">โหมดไลฟ์ TikTok</button>
+    </header>
+
+    <section class="vfd-screen" aria-label="จอออกอากาศสดสวัสดิการแรงงาน">
+      <div class="vfd-top">
+        <div class="freq-readout"><span id="freqVal">99.0</span><small>MHz</small></div>
+        <div class="clock-readout" id="clockVal">00:00:00</div>
+      </div>
+      <canvas id="spectrum" width="380" height="54"></canvas>
+
+      <div class="onair-board" id="onairBoard">
+        <div class="board-meta">
+          <span id="topicBadge">กำลังโหลดฐานกฎหมายแรงงาน 2569...</span>
+          <span id="topicCounter">0/0</span>
+        </div>
+        <div class="board-title" id="topicTitle">กดปุ่ม "เริ่มไลฟ์สด 24 ชม." เพื่อเปิดรายการนายกอง สุข</div>
+        <div class="board-body" id="topicBody">สถานีไลฟ์สดตอบคำถามสวัสดิการแรงงานและประกันสังคม 2569 ตลอด 24 ชม. มีดนตรีคลอปลอดลิขสิทธิ์ + เสียงดีเจอ่านสด + พิมพ์คำถามจากแชทแทรกตอบหน้าไมค์ได้ทันทีครับ</div>
+        <div class="board-ref">
+          <span id="topicRef">📌 สายด่วนทางการฟรี: 1506 / 1546</span>
+          <span id="ttsStatus">VOICE: READY</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+
+      <div class="status-strip">
+        <span id="channelLabel">99.0 FM • รวมทุกเรื่องแรงงาน 2569</span>
+        <span>UPTIME <span id="uptimeVal">00:00</span></span>
+      </div>
+    </section>
+
+    <section class="presets" aria-label="เลือกคลื่นรายการ">
+      <button class="preset-btn active" data-ch="0" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">99.0 FM</div>
+        <div class="preset-name">รวมครบ 15 เรื่อง 2569</div>
+      </button>
+      <button class="preset-btn" data-ch="1" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">101.5 FM</div>
+        <div class="preset-name">ลาคลอด 120 วัน & วันลา</div>
+      </button>
+      <button class="preset-btn" data-ch="2" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">105.0 FM</div>
+        <div class="preset-name">ประกันสังคม & บำนาญ</div>
+      </button>
+      <button class="preset-btn" data-ch="3" type="button">
+        <span class="led"></span>
+        <div class="preset-freq">108.0 FM</div>
+        <div class="preset-name">เลิกจ้าง • OT • ร้องเรียน</div>
+      </button>
+    </section>
+
+    <section class="controls">
+      <button class="play-btn" id="playBtn" type="button">▶ เริ่มไลฟ์สด 24 ชม.</button>
+      <button class="sec-btn" id="nextBtn" type="button">⏭ หัวข้อถัดไป</button>
+    </section>
+
+    <section class="slider-row">
+      <span>🎵 ดนตรี</span>
+      <input id="volSlider" type="range" min="0" max="100" value="45">
+      <label style="display:flex;align-items:center;gap:4px;cursor:pointer;color:#e5e7eb;">
+        <input id="ttsToggle" type="checkbox" checked> 🗣️ ดีเจอ่านสด (ไทย)
+      </label>
+    </section>
+
+    <form class="caller-box" id="callerForm">
+      <label for="callerInput">🔴 สายหน้าไมค์ — พิมพ์คำถามจากแชทไลฟ์ แทรกตอบสดทันที</label>
+      <div class="caller-row">
+        <input class="caller-input" id="callerInput" type="text" placeholder="เช่น ลาคลอด 120 วัน / โดนเลิกจ้าง / บำนาญ 55" autocomplete="off">
+        <button class="caller-btn" type="submit">🎙️ ตอบหน้าไมค์</button>
+      </div>
+    </form>
+
+    <div class="quick-links">
+      <a href="./welfare.html">🧮 เครื่องคิดเลข 5-in-1</a>
+      <a href="./radio90s.html">📻 วิทยุเพลงยุค 90</a>
+    </div>
+
+    <div class="live-footer">
+      🎙️ <strong>นายกอง สุข ตอบสวัสดิการแรงงาน 2569 ฟรี 24 ชม.</strong><br>
+      พิมพ์คำถามในแชท • เครื่องคิดเลขฟรีที่เว็บกองสุข • LINE <strong>@val8437d</strong> • โทรฟรี 1506 / 1546
+    </div>
+  </main>
+
+<script>
+(() => {
+  const CHANNELS = [
+    { freq: '99.0', name: 'รวมทุกเรื่องแรงงาน 2569', filter: () => true },
+    { freq: '101.5', name: 'ลาคลอด 120 วัน & สิทธิวันลา', filter: it => ['maternity_120', 'child_allowance', 'leave_rights', 'probation_rights'].includes(it.id) },
+    { freq: '105.0', name: 'ประกันสังคม ม.33/39 & บำนาญ', filter: it => ['sso_cap_2569', 'unemployment', 'dental', 'old_age', 'm39_m40', 'work_injury'].includes(it.id) },
+    { freq: '108.0', name: 'เลิกจ้าง ม.118 • OT • ร้องเรียน', filter: it => ['severance', 'notice_pay', 'ot_rate', 'resign_notice', 'unfair_wage'].includes(it.id) }
+  ];
+
+  // คอร์ด Lo-Fi Talk-Radio อุ่นๆ ปลอดลิขสิทธิ์ 100%
+  const CHORDS = [
+    [220.00, 261.63, 329.63, 392.00],
+    [174.61, 220.00, 261.63, 329.63],
+    [261.63, 329.63, 392.00, 493.88],
+    [196.00, 246.94, 293.66, 392.00]
+  ];
+
+  let allKB = [];
+  let playlist = [];
+  let currentCh = 0;
+  let topicIdx = 0;
+  let isLive = false;
+  let liveStartTs = 0;
+  let slideStartTs = 0;
+  let slideDurationMs = 22000;
+  let slideTimer = null;
+
+  // Web Audio state
+  let audioCtx = null;
+  let masterGain = null;
+  let bgmDuckGain = null;
+  let analyser = null;
+  let bgmInterval = null;
+  let stepCount = 0;
+
+  // DOM refs
+  const receiver = document.getElementById('receiver');
+  const liveBadge = document.getElementById('liveBadge');
+  const freqVal = document.getElementById('freqVal');
+  const clockVal = document.getElementById('clockVal');
+  const uptimeVal = document.getElementById('uptimeVal');
+  const onairBoard = document.getElementById('onairBoard');
+  const topicBadge = document.getElementById('topicBadge');
+  const topicCounter = document.getElementById('topicCounter');
+  const topicTitle = document.getElementById('topicTitle');
+  const topicBody = document.getElementById('topicBody');
+  const topicRef = document.getElementById('topicRef');
+  const ttsStatus = document.getElementById('ttsStatus');
+  const progFill = document.getElementById('progFill');
+  const channelLabel = document.getElementById('channelLabel');
+  const playBtn = document.getElementById('playBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const volSlider = document.getElementById('volSlider');
+  const ttsToggle = document.getElementById('ttsToggle');
+  const liveModeBtn = document.getElementById('liveModeBtn');
+  const callerForm = document.getElementById('callerForm');
+  const callerInput = document.getElementById('callerInput');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+  const canvas = document.getElementById('spectrum');
+  const ctx2d = canvas.getContext('2d');
+
+  function initAudio() {
+    if (audioCtx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = (volSlider.value / 100) * 0.45;
+    bgmDuckGain = audioCtx.createGain();
+    bgmDuckGain.gain.value = 1.0;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.82;
+
+    bgmDuckGain.connect(masterGain);
+    masterGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  }
+
+  function playSoftTone(freq, startTime, duration, peak) {
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, startTime);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1100, startTime);
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(peak, startTime + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(bgmDuckGain);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function playStudioChime() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99].forEach((f, i) => playSoftTone(f, now + i * 0.09, 0.45, 0.14));
+  }
+
+  function startBgmLoop() {
+    stopBgmLoop();
+    const tick = () => {
+      if (!isLive || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const chord = CHORDS[Math.floor(stepCount / 4) % CHORDS.length];
+      const pos = stepCount % 4;
+      if (pos === 0) {
+        chord.forEach((f, idx) => playSoftTone(f, now + idx * 0.04, 2.8, 0.065));
+        playSoftTone(chord[0] / 2, now, 2.6, 0.12);
+      } else if (pos === 2) {
+        const note = chord[Math.floor(Math.random() * chord.length)] * 2;
+        playSoftTone(note, now, 1.1, 0.04);
+      }
+      stepCount++;
+    };
+    tick();
+    bgmInterval = setInterval(tick, 760);
+  }
+
+  function stopBgmLoop() {
+    if (bgmInterval) {
+      clearInterval(bgmInterval);
+      bgmInterval = null;
+    }
+  }
+
+  function duckBgm(speaking) {
+    receiver.classList.toggle('speaking', speaking);
+    if (!audioCtx || !bgmDuckGain) return;
+    const now = audioCtx.currentTime;
+    bgmDuckGain.gain.cancelScheduledValues(now);
+    bgmDuckGain.gain.linearRampToValueAtTime(speaking ? 0.32 : 1.0, now + 0.3);
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_e) {}
+    }
+    duckBgm(false);
+  }
+
+  function speakThai(text, onDone) {
+    stopSpeech();
+    if (!ttsToggle.checked || !('speechSynthesis' in window)) {
+      ttsStatus.textContent = 'VOICE: AUTO-SLIDE';
+      return false;
+    }
+    try {
+      const clean = text.replace(/[•*#]/g, ' ').replace(/\n+/g, ' ').slice(0, 650);
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'th-TH';
+      u.rate = 1.0;
+      u.pitch = 0.96;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const thVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('th'));
+      if (thVoice) u.voice = thVoice;
+
+      let finished = false;
+      const doneOnce = () => {
+        if (finished) return;
+        finished = true;
+        duckBgm(false);
+        ttsStatus.textContent = 'VOICE: READY';
+        if (onDone) onDone();
+      };
+      u.onstart = () => {
+        duckBgm(true);
+        ttsStatus.textContent = 'VOICE: SPEAKING TH';
+      };
+      u.onend = doneOnce;
+      u.onerror = doneOnce;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (_e) {
+      ttsStatus.textContent = 'VOICE: AUTO-SLIDE';
+      return false;
+    }
+  }
+
+  function scheduleNextSlide(delayMs) {
+    if (slideTimer) clearTimeout(slideTimer);
+    slideStartTs = Date.now();
+    slideDurationMs = delayMs;
+    slideTimer = setTimeout(() => {
+      if (!isLive) return;
+      topicIdx = (topicIdx + 1) % Math.max(1, playlist.length);
+      broadcastCurrentTopic();
+    }, delayMs);
+  }
+
+  function renderTopic(item, isCaller, callerText) {
+    onairBoard.classList.toggle('caller', !!isCaller);
+    if (isCaller) {
+      topicBadge.textContent = `🔴 สายหน้าไมค์: "${callerText}"`;
+      topicCounter.textContent = 'LIVE Q&A';
+    } else {
+      topicBadge.textContent = `📌 ${item.category}`;
+      topicCounter.textContent = `หัวข้อ ${topicIdx + 1}/${playlist.length}`;
+    }
+    topicTitle.textContent = item.title;
+    topicBody.textContent = item.answer;
+    topicRef.textContent = `📌 ${item.ref}`;
+    topicBody.scrollTop = 0;
+  }
+
+  function broadcastCurrentTopic() {
+    if (!playlist.length) return;
+    const item = playlist[topicIdx % playlist.length];
+    renderTopic(item, false, '');
+    if (!isLive) return;
+
+    const spokenText = `สวัสดีครับ นายกอง สุข ตอบเรื่อง ${item.title} ${item.answer}`;
+    const usedTts = speakThai(spokenText, () => {
+      if (isLive) scheduleNextSlide(5000);
+    });
+    // Fallback timer เสมอเพื่อกันเสียง TTS ค้างในบางเบราว์เซอร์ (ไลฟ์ไม่มีวันหยุด!)
+    scheduleNextSlide(usedTts ? 38000 : 18000);
+  }
+
+  function answerLiveCaller(query) {
+    const clean = String(query || '').trim();
+    if (!clean || !allKB.length) return;
+    const q = clean.toLowerCase();
+    let best = null, bestSc = 0;
+    for (const it of allKB) {
+      let sc = 0;
+      if (it.title.toLowerCase().includes(q) && q.length >= 2) sc += 12;
+      for (const kw of (it.keywords || [])) {
+        if (q.includes(kw.toLowerCase())) sc += Math.max(3, kw.length);
+      }
+      if (sc > bestSc) { bestSc = sc; best = it; }
+    }
+
+    const answerObj = best || {
+      category: 'สายหน้าไมค์',
+      title: `คำถามจากผู้ชม: ${clean}`,
+      answer: 'เคสนี้แนะนำให้เช็กรายละเอียดเฉพาะตัวกับเจ้าหน้าที่ได้ฟรีทันทีที่:\n• สายด่วนประกันสังคม โทร 1506 (24 ชม.)\n• กรมสวัสดิการและคุ้มครองแรงงาน โทร 1506 กด 3 หรือ 1546\n• หรือกดเปิดเครื่องคิดเลข 5-in-1 ของนายกอง สุข ได้ฟรีครับ',
+      ref: 'สายด่วนแรงงานทางการ 1506 / 1546'
+    };
+
+    if (isLive) playStudioChime();
+    renderTopic(answerObj, true, clean);
+    if (isLive) {
+      const spoken = `มีคำถามหน้าไมค์เข้ามาครับ เรื่อง ${answerObj.title} ${answerObj.answer}`;
+      const usedTts = speakThai(spoken, () => {
+        if (isLive) scheduleNextSlide(6000);
+      });
+      scheduleNextSlide(usedTts ? 40000 : 20000);
+    }
+  }
+
+  function selectChannel(chIdx) {
+    currentCh = chIdx;
+    topicIdx = 0;
+    const ch = CHANNELS[chIdx];
+    playlist = allKB.filter(ch.filter);
+    if (!playlist.length) playlist = allKB.slice();
+    freqVal.textContent = ch.freq;
+    channelLabel.textContent = `${ch.freq} FM • ${ch.name}`;
+    presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.ch) === chIdx));
+    broadcastCurrentTopic();
+  }
+
+  async function toggleLive() {
+    initAudio();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    isLive = !isLive;
+    receiver.classList.toggle('playing', isLive);
+    if (isLive) {
+      liveStartTs = Date.now();
+      liveBadge.textContent = 'ON AIR LIVE';
+      playBtn.textContent = '⏸ พักการไลฟ์';
+      playStudioChime();
+      startBgmLoop();
+      broadcastCurrentTopic();
+    } else {
+      liveBadge.textContent = 'PAUSED';
+      playBtn.textContent = '▶ เริ่มไลฟ์สด 24 ชม.';
+      if (slideTimer) clearTimeout(slideTimer);
+      stopBgmLoop();
+      stopSpeech();
+      progFill.style.width = '0%';
+    }
+  }
+
+  // วาดคลื่นเสียง VFD 24 แท่งแบบเดียวกับ กองสุข 90s FM
+  function drawSpectrum() {
+    requestAnimationFrame(drawSpectrum);
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx2d.clearRect(0, 0, w, h);
+    const bars = 24;
+    const gap = 4;
+    const bw = (w - gap * (bars - 1)) / bars;
+    let data = new Uint8Array(bars);
+    if (analyser && isLive) {
+      const freqBuf = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(freqBuf);
+      for (let i = 0; i < bars; i++) data[i] = freqBuf[i] || 0;
+    }
+    const speakingBoost = receiver.classList.contains('speaking') ? 1.25 : 1.0;
+    for (let i = 0; i < bars; i++) {
+      const val = isLive ? Math.min(h - 4, Math.max(6, (data[i] / 255) * (h - 6) * speakingBoost)) : 4;
+      const segs = Math.ceil(val / 5);
+      for (let s = 0; s < segs; s++) {
+        const y = h - (s + 1) * 5;
+        ctx2d.fillStyle = s > 7 ? '#e53935' : (s > 4 ? '#f5a623' : '#38e8b0');
+        ctx2d.fillRect(i * (bw + gap), y, bw, 3.5);
+      }
+    }
+  }
+
+  setInterval(() => {
+    clockVal.textContent = new Date().toTimeString().slice(0, 8);
+    if (isLive && liveStartTs > 0) {
+      const sec = Math.floor((Date.now() - liveStartTs) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      uptimeVal.textContent = `${mm}:${ss}`;
+      if (slideDurationMs > 0) {
+        const pct = Math.min(100, ((Date.now() - slideStartTs) / slideDurationMs) * 100);
+        progFill.style.width = `${pct}%`;
+      }
+    }
+  }, 300);
+
+  presetBtns.forEach(btn => btn.addEventListener('click', () => selectChannel(Number(btn.dataset.ch))));
+  playBtn.addEventListener('click', toggleLive);
+  nextBtn.addEventListener('click', () => {
+    if (!playlist.length) return;
+    topicIdx = (topicIdx + 1) % playlist.length;
+    broadcastCurrentTopic();
+  });
+  volSlider.addEventListener('input', () => {
+    if (masterGain) masterGain.gain.value = (volSlider.value / 100) * 0.45;
+  });
+  ttsToggle.addEventListener('change', () => {
+    if (!ttsToggle.checked) stopSpeech();
+  });
+  liveModeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('live-mode');
+    liveModeBtn.textContent = on ? 'ออกจากโหมดไลฟ์' : 'โหมดไลฟ์ TikTok';
+  });
+  callerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = callerInput.value;
+    callerInput.value = '';
+    answerLiveCaller(q);
+  });
+
+  fetch('./labor_welfare_kb.json')
+    .then(r => r.json())
+    .then(data => {
+      allKB = Array.isArray(data) ? data : [];
+      selectChannel(0);
+    })
+    .catch(() => {
+      topicBadge.textContent = '⚠️ โหลดฐานความรู้ไม่สำเร็จ';
+    });
+
+  drawSpectrum();
+})();
+</script>
+<script src="./kongsuk-ecosystem.js" data-app="welfare" data-mode="public"></script>
+</body>
+</html>
