@@ -803,7 +803,7 @@
       }
     }
 
-    if (bestHit && bestScore > 0) {
+    if (bestHit && bestScore >= 5) {
       if (currentPersona !== bestPersona) switchPersona(bestPersona, true);
       const pObj = PERSONAS[bestPersona];
       return {
@@ -814,18 +814,41 @@
     }
 
     return {
+      isFallback: true,
       header: `${PERSONAS[currentPersona].name} รับทราบครับ`,
       text: `เรื่อง "${query}" ผมยังไม่มีข้อมูลเฉพาะเคสนี้ครับ ลองแตะปุ่มคำถามด่วนด้านล่าง หรือทักคุยตรงกับผมทาง LINE @val8437d ได้เลย (เรื่องแรงงานเร่งด่วนโทรฟรี 1506 / 1546 ครับ) ${PERSONAS[currentPersona].catchphrase}`,
       cta: PERSONAS[currentPersona].cta
     };
   }
 
-  function handleUserQuery(query) {
+  async function handleUserQuery(query) {
     const clean = String(query || '').trim();
     if (!clean) return;
     // กะพริบตารับรู้คำถามอย่างเป็นธรรมชาติ
     nextBlinkAt = performance.now() + 80;
     const reply = findReply(clean);
+    if (reply.isFallback && isLocal) {
+      subHeader.textContent = `${PERSONAS[currentPersona].name} • กำลังเชื่อม Gemini (Quota Guard)...`;
+      subText.textContent = 'กำลังตรวจคำตอบอย่างประหยัดโควตาครับ...';
+      try {
+        const resp = await fetch('/api/persona-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: clean, persona: currentPersona })
+        });
+        const data = await resp.json();
+        if (data && data.reply) {
+          const srcTag = data.source === 'gemini' ? '✨ Gemini AI'
+            : (data.source === 'gemini_cache' ? '⚡ Gemini Cache (0 Token)'
+            : (data.source === 'local_kb' ? '📚 คลังความรู้ท้องถิ่น' : '🛡️ Quota Guard / Local'));
+          subHeader.textContent = `${PERSONAS[currentPersona].name} • ${srcTag}`;
+          subText.textContent = data.reply;
+          renderCTA(PERSONAS[currentPersona].cta);
+          speakText(data.reply);
+          return;
+        }
+      } catch (_e) {}
+    }
     subHeader.textContent = reply.header;
     subText.textContent = reply.text;
     renderCTA(reply.cta);
@@ -1185,6 +1208,17 @@
       renderKbDrawer(currentPersona);
     })
     .catch(() => {});
+
+  if (isLocal) {
+    fetch('/api/ai-config').then(r => r.json()).then(cfg => {
+      const vt = document.getElementById('voiceTag');
+      if (vt && cfg && cfg.modelProvider) {
+        vt.textContent = cfg.gemini_api_key_configured
+          ? `GEMINI READY (${cfg.requests_today}/${cfg.daily_max_requests})`
+          : 'GEMINI CONFIGURED • LOCAL KB';
+      }
+    }).catch(() => {});
+  }
 
   switchPersona(startPersona, true);
   renderCTA(PERSONAS[startPersona].cta);
