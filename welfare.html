@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>นายกอง สุข — ตอบคำถามสวัสดิการแรงงาน & ประกันสังคม 2569</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0b0d12; --surface:#131722; --surface-2:#191f2e;
+      --border:rgba(255,255,255,0.09); --border-hi:rgba(255,255,255,0.18);
+      --text:#f3f4f6; --muted:#9ca3af; --gold:#f5b700; --emerald:#10b981;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at top, #152229 0%, var(--bg) 55%); color:var(--text); font-family:'Prompt','Sarabun',sans-serif; line-height:1.58; padding-bottom:48px; }
+    .wrap { max-width:820px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:16px; }
+    .hero {
+      background:linear-gradient(145deg, rgba(16,185,129,0.13), rgba(245,183,0,0.10));
+      border:1px solid rgba(245,183,0,0.3); border-radius:18px; padding:18px;
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .hero img { width:72px; height:72px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); flex-shrink:0; }
+    .hero h1 { font-size:20px; font-weight:800; color:#fff; }
+    .hero p { font-size:13px; color:#d1d5db; margin-top:3px; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); margin-bottom:6px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    h2 { font-size:16px; font-weight:700; color:#fde68a; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .chip {
+      background:var(--surface-2); color:#e5e7eb; border:1px solid var(--border-hi);
+      border-radius:999px; padding:6px 12px; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+    }
+    .chip:hover, .chip.active { background:rgba(245,183,0,0.18); border-color:rgba(245,183,0,0.6); color:#fef08a; }
+    .chat-box {
+      background:#0c1018; border:1px solid var(--border); border-radius:14px;
+      padding:14px; max-height:430px; overflow-y:auto; display:flex; flex-direction:column; gap:12px;
+    }
+    .msg { display:flex; gap:10px; align-items:flex-start; }
+    .msg.user { justify-content:flex-end; }
+    .msg-avatar { width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); flex-shrink:0; }
+    .bubble { max-width:86%; padding:11px 14px; border-radius:14px; font-size:13.5px; white-space:pre-line; }
+    .msg.bot .bubble { background:var(--surface-2); border:1px solid var(--border); color:#f3f4f6; }
+    .msg.user .bubble { background:rgba(245,183,0,0.18); border:1px solid rgba(245,183,0,0.45); color:#fef9c3; }
+    .ref-line { margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08); font-size:11.5px; color:#6ee7b7; }
+    .ask-row { display:flex; gap:8px; }
+    .ask-input {
+      flex:1; background:#0c1018; color:#fff; border:1px solid var(--border-hi);
+      border-radius:12px; padding:11px 14px; font-family:inherit; font-size:14px;
+    }
+    .btn {
+      border:none; border-radius:12px; padding:10px 16px; font-family:inherit; font-size:13.5px; font-weight:700;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;
+    }
+    .btn-gold { background:var(--gold); color:#0b0d12; }
+    .btn-green { background:var(--emerald); color:#042116; }
+    .calc-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .calc-pane { display:none; flex-direction:column; gap:10px; }
+    .calc-pane.active { display:flex; }
+    .form-row { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media(min-width:560px){ .form-row { grid-template-columns:repeat(2,1fr); } }
+    .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    .field input, .field select {
+      width:100%; background:#0c1018; color:#fff; border:1px solid var(--border-hi);
+      border-radius:10px; padding:10px 12px; font-family:inherit; font-size:14px;
+    }
+    .result-box {
+      background:rgba(16,185,129,0.10); border:1px solid rgba(16,185,129,0.35);
+      border-radius:12px; padding:14px; font-size:14px; color:#ecfdf5;
+    }
+    .result-big { font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:800; color:#34d399; margin:4px 0; }
+    .hotlines { display:grid; grid-template-columns:1fr; gap:8px; font-size:13px; }
+    @media(min-width:560px){ .hotlines { grid-template-columns:repeat(2,1fr); } }
+    .hot-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:11px 13px; }
+    .disclaimer { font-size:12px; color:var(--muted); background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img src="./naikongsuk_avatar.jpg" alt="นายกอง สุข" onerror="this.src='./naikongsuk_avatar.jpg'">
+      <div style="flex:1;min-width:220px;">
+        <span class="badge">👷 อัปเดตกฎหมายแรงงาน & ประกันสังคม 2568–2569 (ฟรี 24 ชม.)</span>
+        <h1>นายกอง สุข — ตอบคำถามสวัสดิการแรงงาน</h1>
+        <p>ถามเรื่องประกันสังคม ม.33/39/40, ลาคลอดใหม่ 120 วัน, สิทธิคุณพ่อ 15 วัน, ค่าชดเชยเลิกจ้าง, คิดค่า OT และคำนวณเงินสิทธิประโยชน์ได้ทันที</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>💬 ถาม "นายกอง สุข" ได้เลย (แตะหัวข้อฮิต หรือพิมพ์คำถามด้านล่าง)</h2>
+      <div class="chips" id="quick-chips"></div>
+
+      <div class="chat-box" id="chat-box">
+        <div class="msg bot">
+          <img class="msg-avatar" src="./naikongsuk_avatar.jpg" alt="นายกอง สุข" onerror="this.src='./naikongsuk_avatar.jpg'">
+          <div class="bubble">สวัสดีครับพี่น้องแรงงานทุกคน! ผม <strong>"นายกอง สุข"</strong> ยินดีช่วยเช็กสิทธิสวัสดิการแรงงานและประกันสังคมปี 2569 ให้ฟรีครับ 🫡
+
+ลองแตะปุ่มหัวข้อด้านบน หรือพิมพ์คำถามง่ายๆ เช่น <em>"ลาคลอดได้กี่วัน"</em>, <em>"โดนเลิกจ้างได้กี่เดือน"</em>, <em>"ว่างงานได้กี่บาท"</em>, <em>"ทำฟันได้เท่าไร"</em> ได้เลยครับ!</div>
+        </div>
+      </div>
+
+      <form class="ask-row" id="ask-form">
+        <input class="ask-input" id="ask-input" type="text" placeholder="พิมพ์คำถามสวัสดิการแรงงาน / ประกันสังคมที่นี่..." autocomplete="off">
+        <button class="btn btn-gold" type="submit">ถามนายกอง สุข</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>🧮 เครื่องคิดเลขสิทธิแรงงาน 3-in-1 (คำนวณบาทเป๊ะตามกฎหมาย 2569)</h2>
+      <div class="calc-tabs">
+        <button class="chip active" data-calc="sev" type="button">💼 ค่าชดเชยเลิกจ้าง (ม.118)</button>
+        <button class="chip" data-calc="ot" type="button">⏱️ คำนวณค่า OT</button>
+        <button class="chip" data-calc="unemp" type="button">📋 เงินว่างงาน ม.33 (เพดานใหม่ 17,500)</button>
+      </div>
+
+      <!-- Calculator 1: Severance -->
+      <div class="calc-pane active" id="pane-sev">
+        <div class="form-row">
+          <div class="field">
+            <label for="sev-salary">เงินเดือนล่าสุด (บาท)</label>
+            <input id="sev-salary" type="number" min="0" value="18000">
+          </div>
+          <div class="field">
+            <label for="sev-years">อายุงาน</label>
+            <select id="sev-years">
+              <option value="0">น้อยกว่า 120 วัน (ไม่ถึงเกณฑ์)</option>
+              <option value="30">120 วัน – ไม่ครบ 1 ปี (30 วัน)</option>
+              <option value="90">1 ปี – ไม่ครบ 3 ปี (90 วัน)</option>
+              <option value="180" selected>3 ปี – ไม่ครบ 6 ปี (180 วัน)</option>
+              <option value="240">6 ปี – ไม่ครบ 10 ปี (240 วัน)</option>
+              <option value="300">10 ปี – ไม่ครบ 20 ปี (300 วัน)</option>
+              <option value="400">20 ปีขึ้นไป (400 วัน)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="sev-out"></div>
+      </div>
+
+      <!-- Calculator 2: OT -->
+      <div class="calc-pane" id="pane-ot">
+        <div class="form-row">
+          <div class="field">
+            <label for="ot-salary">เงินเดือนฐาน (บาท/เดือน)</label>
+            <input id="ot-salary" type="number" min="0" value="15000">
+          </div>
+          <div class="field">
+            <label for="ot-h15">ชั่วโมง OT วันทำงานปกติ (1.5 เท่า)</label>
+            <input id="ot-h15" type="number" min="0" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label for="ot-h20">ชั่วโมงทำงานวันหยุดในเวลา (รายวัน 2 เท่า / รายเดือนเพิ่ม 1 เท่า)</label>
+            <input id="ot-h20" type="number" min="0" step="0.5" value="8">
+          </div>
+          <div class="field">
+            <label for="ot-h30">ชั่วโมง OT วันหยุดเกินเวลาปกติ (3 เท่า)</label>
+            <input id="ot-h30" type="number" min="0" step="0.5" value="2">
+          </div>
+        </div>
+        <div class="result-box" id="ot-out"></div>
+      </div>
+
+      <!-- Calculator 3: SSO Unemployment -->
+      <div class="calc-pane" id="pane-unemp">
+        <div class="form-row">
+          <div class="field">
+            <label for="un-salary">เงินเดือนก่อนออกงาน (บาท — เพดาน ม.33 ปี 2569 = 17,500 บ.)</label>
+            <input id="un-salary" type="number" min="0" value="17500">
+          </div>
+          <div class="field">
+            <label for="un-type">สาเหตุการว่างงาน</label>
+            <select id="un-type">
+              <option value="laid_off">ถูกเลิกจ้าง (รับ 50% สูงสุด 180 วัน)</option>
+              <option value="resign">ลาออกเอง / สิ้นสุดสัญญา (รับ 30% สูงสุด 90 วัน)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="un-out"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>📞 สายด่วนช่วยเหลือแรงงานอย่างเป็นทางการ (ฟรี)</h2>
+      <div class="hotlines">
+        <div class="hot-card"><strong>สายด่วนประกันสังคม:</strong> <span style="color:#fde68a;font-weight:800;">โทร 1506</span> (ตลอด 24 ชม.)</div>
+        <div class="hot-card"><strong>กรมสวัสดิการและคุ้มครองแรงงาน:</strong> <span style="color:#fde68a;font-weight:800;">โทร 1506 กด 3</span> หรือ <strong>1546</strong></div>
+        <div class="hot-card"><strong>ขึ้นทะเบียนว่างงานออนไลน์:</strong> <span style="color:#6ee7b7;">empui.doe.go.th</span> (ภายใน 30 วัน)</div>
+        <div class="hot-card"><strong>คุยกับ นายกอง สุข ทาง LINE:</strong> <a href="https://line.me/R/ti/p/@val8437d" target="_blank" style="color:#6ee7b7;font-weight:700;">@val8437d</a></div>
+      </div>
+      <div class="disclaimer">
+        ⚠️ <strong>หมายเหตุจาก นายกอง สุข:</strong> ข้อมูลและเครื่องคิดเลขนี้จัดทำขึ้นเพื่อให้ความรู้เบื้องต้นตาม พ.ร.บ. คุ้มครองแรงงาน (รวมฉบับที่ 9) และเกณฑ์ประกันสังคมปี 2569 เงื่อนไขเฉพาะรายบุคคลหรือข้อพิพาททางกฎหมายแนะนำให้ยืนยันกับเจ้าหน้าที่สำนักงานประกันสังคม (1506) หรือพนักงานตรวจแรงงาน (1546) โดยตรงครับ
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let KB = [];
+    const avatarSrc = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+      ? '/assets/naikongsuk_avatar.jpg'
+      : './naikongsuk_avatar.jpg';
+
+    function fmtBaht(n) {
+      return '฿' + Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function appendMsg(role, htmlText, refText) {
+      const box = document.getElementById('chat-box');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      if (role === 'bot') {
+        div.innerHTML = `<img class="msg-avatar" src="${avatarSrc}" alt="นายกอง สุข"><div class="bubble">${htmlText}${refText ? `<div class="ref-line">📌 ${refText}</div>` : ''}</div>`;
+      } else {
+        const bub = document.createElement('div');
+        bub.className = 'bubble';
+        bub.textContent = htmlText;
+        div.appendChild(bub);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function findBestAnswer(query) {
+      const q = String(query || '').trim().toLowerCase();
+      let best = null, bestScore = 0;
+      for (const item of KB) {
+        let sc = 0;
+        if (item.title.toLowerCase().includes(q) && q.length >= 2) sc += 10;
+        for (const kw of (item.keywords || [])) {
+          if (q.includes(kw.toLowerCase())) sc += Math.max(2, kw.length);
+        }
+        if (sc > bestScore) { bestScore = sc; best = item; }
+      }
+      return best;
+    }
+
+    function askQuestion(q) {
+      const clean = String(q || '').trim();
+      if (!clean) return;
+      appendMsg('user', clean);
+      const hit = findBestAnswer(clean);
+      if (hit) {
+        appendMsg('bot', `<strong>${hit.title}</strong>\n\n${hit.answer}`, hit.ref);
+      } else {
+        appendMsg(
+          'bot',
+          `เรื่อง "${clean}" นายกอง สุข ยังไม่มีรายละเอียดเฉพาะเคสนี้ในฐานข้อมูลครับ\n\nแนะนำให้ลองแตะปุ่มหัวข้อด้านบน หรือโทรสอบถามเจ้าหน้าที่โดยตรงฟรีที่:\n• ประกันสังคม โทร 1506 (24 ชม.)\n• กรมสวัสดิการและคุ้มครองแรงงาน โทร 1506 กด 3 หรือ 1546`,
+          'ยืนยันข้อมูลทางการได้ที่สายด่วน 1506 / 1546'
+        );
+      }
+    }
+
+    document.getElementById('ask-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('ask-input');
+      askQuestion(inp.value);
+      inp.value = '';
+    });
+
+    // Calculator tab switching
+    document.querySelectorAll('.calc-tabs .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-tabs .chip').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.calc-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.calc).classList.add('active');
+      });
+    });
+
+    function calcSeverance() {
+      const sal = Math.max(0, Number(document.getElementById('sev-salary').value || 0));
+      const days = Number(document.getElementById('sev-years').value || 0);
+      const daily = sal / 30;
+      const total = daily * days;
+      document.getElementById('sev-out').innerHTML = days === 0
+        ? 'อายุงานไม่ถึง 120 วัน ยังไม่เข้าเกณฑ์รับค่าชดเชยตามมาตรา 118 (แต่หากไม่บอกกล่าวล่วงหน้าอาจมีสิทธิรับค่าตกใจ/สินจ้างแทนการบอกกล่าว)'
+        : `<div>ค่าชดเชยตามกฎหมาย (${days} วัน | เฉลี่ย ${fmtBaht(daily)}/วัน):</div><div class="result-big">${fmtBaht(total)}</div><div style="font-size:12px;color:#a7f3d0;">*ยังไม่รวมสินจ้างแทนการบอกกล่าวล่วงหน้า (ถ้าไม่แจ้งก่อน 1 งวด) และวันพักร้อนที่เหลือ</div>`;
+    }
+
+    function calcOT() {
+      const sal = Math.max(0, Number(document.getElementById('ot-salary').value || 0));
+      const h15 = Math.max(0, Number(document.getElementById('ot-h15').value || 0));
+      const h20 = Math.max(0, Number(document.getElementById('ot-h20').value || 0));
+      const h30 = Math.max(0, Number(document.getElementById('ot-h30').value || 0));
+      const hr = sal / 30 / 8;
+      const v15 = hr * 1.5 * h15;
+      const v10_month = hr * 1.0 * h20;
+      const v20_daily = hr * 2.0 * h20;
+      const v30 = hr * 3.0 * h30;
+      const totalMonthly = v15 + v10_month + v30;
+      const totalDaily = v15 + v20_daily + v30;
+      document.getElementById('ot-out').innerHTML =
+        `<div>ค่าแรงพื้นฐาน: <strong>${fmtBaht(hr)}/ชม.</strong></div>` +
+        `<div class="result-big">พนักงานรายเดือน: ${fmtBaht(totalMonthly)}</div>` +
+        `<div style="font-size:12.5px;color:#d1fae5;">• OT ปกติ 1.5x (${h15} ชม.): ${fmtBaht(v15)} | วันหยุดในเวลา (รายเดือน +1x): ${fmtBaht(v10_month)} | OT วันหยุด 3x (${h30} ชม.): ${fmtBaht(v30)}<br>• กรณีพนักงานรายวัน (วันหยุดในเวลาคิด 2x): รวม <strong>${fmtBaht(totalDaily)}</strong></div>`;
+    }
+
+    function calcUnemp() {
+      const sal = Math.max(0, Number(document.getElementById('un-salary').value || 0));
+      const cap = Math.min(sal, 17500);
+      const kind = document.getElementById('un-type').value;
+      const pct = kind === 'laid_off' ? 0.50 : 0.30;
+      const maxDays = kind === 'laid_off' ? 180 : 90;
+      const perMonth = cap * pct;
+      const perDay = perMonth / 30;
+      const maxTotal = perDay * maxDays;
+      document.getElementById('un-out').innerHTML =
+        `<div>ฐานคำนวณ ม.33 (สูงสุด 17,500 บ.): <strong>${fmtBaht(cap)}</strong> × ${Math.round(pct * 100)}%</div>` +
+        `<div class="result-big">${fmtBaht(perMonth)} / เดือน (สูงสุด ${fmtBaht(maxTotal)})</div>` +
+        `<div style="font-size:12.5px;color:#d1fae5;">เฉลี่ยวันละ ${fmtBaht(perDay)} สูงสุดไม่เกิน ${maxDays} วัน (ต้องขึ้นทะเบียนว่างงานภายใน 30 วันหลังออกงาน)</div>`;
+    }
+
+    ['sev-salary', 'sev-years'].forEach(id => document.getElementById(id).addEventListener('input', calcSeverance));
+    ['ot-salary', 'ot-h15', 'ot-h20', 'ot-h30'].forEach(id => document.getElementById(id).addEventListener('input', calcOT));
+    ['un-salary', 'un-type'].forEach(id => document.getElementById(id).addEventListener('input', calcUnemp));
+
+    calcSeverance(); calcOT(); calcUnemp();
+
+    fetch('./labor_welfare_kb.json').then(r => r.json()).then(data => {
+      KB = data;
+      const wrap = document.getElementById('quick-chips');
+      wrap.innerHTML = '';
+      KB.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'chip';
+        b.type = 'button';
+        b.textContent = item.title.split('(')[0].trim();
+        b.addEventListener('click', () => askQuestion(item.title));
+        wrap.appendChild(b);
+      });
+    });
+  </script>
+  <script src="./kongsuk-ecosystem.js" data-app="welfare" data-mode="public"></script>
+</body>
+</html>

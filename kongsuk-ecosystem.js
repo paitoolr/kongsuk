@@ -9,6 +9,7 @@
   const LINKS = isPublic
     ? [
         { id: 'home', href: './index.html', label: '🏠 กองสุขหน้าหลัก' },
+        { id: 'welfare', href: './welfare.html', label: '👷 สวัสดิการแรงงาน' },
         { id: 'shop', href: './shop.html', label: '🛒 ร้านค้าฟาร์ม & พิกัด' },
         { id: 'ea', href: './ea.html', label: '📈 ซอฟต์แวร์ EA' },
         { id: 'radio', href: './radio90s.html', label: '📻 วิทยุ 90s FM' },
@@ -18,6 +19,7 @@
       ]
     : [
         { id: 'dashboard', href: '/', label: '🏠 ศูนย์บัญชาการ' },
+        { id: 'welfare', href: '/welfare.html', label: '👷 สวัสดิการแรงงาน' },
         { id: 'affiliate', href: '/affiliate.html', label: '🛒 ทำเงิน' },
         { id: 'studio', href: '/gemini_studio.html', label: '✨ Gemini Studio' },
         { id: 'radio', href: '/radio90s.html', label: '📻 90s FM' },
@@ -30,7 +32,8 @@
   const PROMO_TITLES = {
     radio: '📻 ฟังเพลงยุค 90 เพลินๆ — ของดีคัดพิเศษจากกองสุขฟาร์ม',
     horoscope: '🔮 เช็กดวงแล้ว เสริมพลังและดูแลสุขภาพต่อได้เลย',
-    lottery: '🍀 เสริมโชคลาภ & ของมงคลคัดพิเศษจากกองสุข'
+    lottery: '🍀 เสริมโชคลาภ & ของมงคลคัดพิเศษจากกองสุข',
+    welfare: '👷 ดูแลสิทธิแรงงานแล้ว อย่าลืมดูแลสุขภาพและลดค่าไฟที่บ้านด้วยครับ'
   };
 
   function injectStyles() {
