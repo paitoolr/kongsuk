@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ศูนย์รวม Google Labs กองสุข — Flow • Veo 3.1 • NotebookLM • Whisk & MusicFX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0b0d12; --surface:#131722; --surface2:#1a2030; --border:rgba(255,255,255,0.09);
+      --text:#f3f4f6; --muted:#9ca3af; --gold:#f5b700; --emerald:#10b981; --sky:#38bdf8;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at top, #172033 0%, var(--bg) 55%); color:var(--text); font-family:'Prompt',sans-serif; line-height:1.55; padding:18px 14px 64px; }
+    .wrap { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+    .hero { background:linear-gradient(145deg, rgba(245,183,0,0.12), rgba(16,185,129,0.09)); border:1px solid rgba(245,183,0,0.3); border-radius:20px; padding:22px 20px; }
+    .hero-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+    .hero-head img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold); }
+    .hero h1 { font-size:22px; color:#fff; }
+    .hero p { font-size:13.5px; color:#d1d5db; }
+    .pill { display:inline-block; background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.35); border-radius:999px; padding:3px 10px; font-size:11.5px; font-weight:700; margin-bottom:6px; }
+    .grid-4 { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:680px) { .grid-4 { grid-template-columns:repeat(2,1fr); } }
+    .tool-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+    .tool-card h2 { font-size:16px; color:#fde68a; }
+    .tool-card p { font-size:13px; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; text-decoration:none; border:none; cursor:pointer; font-family:inherit; }
+    .btn-gold { background:var(--gold); color:#0b0d12; }
+    .btn-green { background:var(--emerald); color:#052216; }
+    .btn-ghost { background:var(--surface2); color:#fff; border:1px solid var(--border); }
+    .url-box { background:#0d111a; border:1px dashed rgba(56,189,248,0.45); border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .url-box code { color:#7dd3fc; font-size:12.5px; word-break:break-all; }
+    .section-title { font-size:17px; font-weight:700; color:#fde68a; margin-top:4px; }
+    .prompt-card { background:var(--surface); border:1px solid var(--border); border-radius:15px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tool-tag { font-size:12px; font-weight:700; color:#7dd3fc; background:rgba(56,189,248,0.12); padding:3px 10px; border-radius:999px; }
+    .badge { font-size:11.5px; font-weight:700; color:#6ee7b7; background:rgba(16,185,129,0.14); padding:3px 10px; border-radius:999px; }
+    .prompt-card h3 { font-size:15px; color:#fff; }
+    pre { background:#0c1018; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; color:#e5e7eb; font-size:12.5px; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,monospace; }
+    .btn-copy { align-self:flex-start; background:var(--surface2); color:#fde68a; border:1px solid rgba(245,183,0,0.4); padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn-copy:hover { background:rgba(245,183,0,0.15); }
+    .pipeline { background:var(--surface); border:1px solid rgba(16,185,129,0.3); border-radius:16px; padding:16px; font-size:13px; color:#d1d5db; }
+    .pipeline code { color:#6ee7b7; background:#0b0f17; padding:2px 6px; border-radius:6px; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-head">
+        <img src="./naikongsuk_avatar.jpg" alt="นายกอง สุข">
+        <div>
+          <span class="pill">🧪 Kongsuk Pure-Google Production Hub • อัปเดต 19/12/2026 19:24 น.</span>
+          <h1>ศูนย์ใช้งาน Google Flow • Veo 3.1 • NotebookLM • Google Labs</h1>
+        </div>
+      </div>
+      <p>รวมลิงก์ตรง + แหล่งข้อมูล NotebookLM (59 หัวข้อจริง + ข่าววันนี้) + ชุดพรอมต์มาตรฐาน REA สำหรับ <strong>นายกอง สุข (กองสุข 2 สระบุรี)</strong> — ทุกคลิปต้องมีอวตารใบหน้าจริง ผ่านด่านตรวจ <code>reaqa 8/8</code> และติดต่อผ่าน <strong>LINE @val8437d</strong> เท่านั้น</p>
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn btn-gold" href="./index.html">🏠 หน้าแรกกองสุข</a>
+        <a class="btn btn-green" href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener">💬 ติดต่อทาง LINE @val8437d</a>
+      </div>
+    </section>
+
+    <section class="grid-4">
+      <div class="tool-card">
+        <h2>1. 🎬 Google Flow (Nano Banana / Gemini Omni)</h2>
+        <p>สร้างภาพนิ่งคุมหน้าจริงจาก <code>master_avatar.png</code> และแก้ไขฉากวิดีโอเดิมด้วย Gemini Omni (อัปโหลดรูปต้นแบบจากโฟลเดอร์ <code>Kongsuk_Google_Labs_Hub</code> บนหน้าจอโน้ตบุ๊ก)</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">เปิด Google Flow ↗</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h2>2. 🎥 Google Veo (Veo 3.1 แนวตั้ง 9:16)</h2>
+        <p>สร้างฟุตเทจเคลื่อนไหวสมจริง (บ่อกุ้ง 3.5 ไร่ • สวนไผ่ซางหม่น • พรีเซนต์ริมบ่อ) แล้วดึงเข้าคำสั่ง <code>veofinish --pull-laptop</code> เพื่อติดอวตาร + ซับไทย + ตรวจด่าน REA QA 8/8 อัตโนมัติ</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">เปิด Veo บน Flow ↗</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h2>3. 📓 Google Notebook (NotebookLM)</h2>
+        <p>นำเข้าคลังความรู้จริงทั้งหมด (59 หัวข้อ + ข่าววันนี้) เข้าสมอง AI ของกองสุขในคลิกเดียว เพื่อสร้างพอดแคสต์เสียงไทย สคริปต์คลิป และคู่มือถาม-ตอบ</p>
+        <div class="actions">
+          <a class="btn btn-green" href="https://notebooklm.google.com/" target="_blank" rel="noopener">เปิด NotebookLM ↗</a>
+          <a class="btn btn-ghost" href="./notebooklm_pack.html">ดูหน้าคลังความรู้</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h2>4. 🧪 Google Labs (Whisk • MusicFX • ImageFX)</h2>
+        <p>ผสมอวตาร 4 บทบาทด้วย Whisk, ทำเพลงพื้นหลัง BGM ลิขสิทธิ์สะอาดด้วย MusicFX และสร้างภาพประกอบความละเอียดสูงด้วย ImageFX</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://labs.google/fx/tools/whisk" target="_blank" rel="noopener">Whisk ↗</a>
+          <a class="btn btn-ghost" href="https://labs.google/fx/tools/music-fx" target="_blank" rel="noopener">MusicFX ↗</a>
+          <a class="btn btn-ghost" href="https://labs.google/fx/tools/image-fx" target="_blank" rel="noopener">ImageFX ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="url-box">
+      <div>
+        <div style="font-size:12px;color:#9ca3af;">📎 ลิงก์สำหรับกด <strong>Add Source → Website</strong> ใน Google NotebookLM (ครบทุกเรื่องของกองสุข):</div>
+        <code id="nlm-url">https://paitoolr.github.io/kongsuk/notebooklm_pack.html</code>
+      </div>
+      <button class="btn-copy" onclick="copyText('nlm-url', this)">📋 คัดลอกลิงก์ NotebookLM</button>
+    </section>
+
+    <section class="pipeline">
+      <strong>⚡ วงจรผลิตคลิปอัตโนมัติ (Google Flow/Veo → มือถือ → ด่านตรวจ REA QA 8/8 → YouTube Shorts):</strong><br>
+      1) กดดาวน์โหลดคลิป <code>.mp4</code> จาก Google Flow/Veo ลงโฟลเดอร์ <code>Downloads</code> บนโน้ตบุ๊ก (หรือ <code>/sdcard/Download/kongsuk_veo/</code> บนมือถือ)<br>
+      2) สั่งรันบนมือถือ: <code>veofinish --pull-laptop --title "บรรยากาศบ่อกุ้ง 3.5 ไร่ กองสุข สระบุรี"</code><br>
+      3) ระบบจะดึงคลิปมาติด <strong>อวตารใบหน้าจริง + อวตาร 3D Pixar + ซับไทย + LINE @val8437d</strong> และบังคับผ่านด่าน <code>reaqa 8/8</code> ให้อัตโนมัติ!
+    </section>
+
+    <div class="section-title">🎯 ชุดพรอมต์พร้อมใช้งานจริงสำหรับกองสุข 2 สระบุรี (คลิกเดียวคัดลอกไปวางได้เลย)</div>
+    
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Flow • Nano Banana</span>
+            <span class="badge">ภาพป้าย + หน้าจริง</span>
+          </div>
+          <h3>1) ป้ายซุ้มไผ่ซางหม่น &#x27;กองสุข สระบุรี&#x27; + นายกอง สุข (อ้างอิง master_avatar.png)</h3>
+          <pre id="code-flow-sign">Using reference image master_avatar.png for exact facial likeness and identity consistency: Warm golden sunrise editorial photograph of the Thai male founder Nai Kong Suk standing proudly beside a rustic hand-crafted bamboo archway with a wooden signboard reading &#x27;กองสุข สระบุรี&#x27; at a lush Sang Mon bamboo grove and shimmering 3.5-rai freshwater prawn pond in Saraburi, Thailand. Wearing dark navy traditional Mo Hom shirt, warm genuine smile, DSLR 35mm f/2.0 natural cinematic lighting, photorealistic, vertical 9:16.</pre>
+          <button class="btn-copy" onclick="copyText('code-flow-sign', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Flow • Veo 3.1</span>
+            <span class="badge">วิดีโอ 9:16 เคลื่อนไหวจริง</span>
+          </div>
+          <h3>2) คลิปโดรนบ่อกุ้ง 3.5 ไร่ กองสุข 2 สระบุรี ยามเช้า (สำหรับเอาไปประกอบอวตาร + ซับไทย)</h3>
+          <pre id="code-veo-pond">Vertical 9:16 cinematic drone video, 8 seconds, smooth forward aerial glide over a peaceful 3.5-rai giant freshwater prawn pond surrounded by lush green Sang Mon bamboo trees in Saraburi, Thailand at golden sunrise. Soft morning mist rising over rippling water, warm sunlight reflections, realistic water physics, natural ambient birds and gentle water splash, clean footage with NO text, NO logos, NO subtitles.</pre>
+          <button class="btn-copy" onclick="copyText('code-veo-pond', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Flow • Veo 3.1</span>
+            <span class="badge">วิดีโออวตารพูดหน้าบ่อ</span>
+          </div>
+          <h3>3) คลิปนายกอง สุข พรีเซนต์ริมบ่อกุ้ง/สวนไผ่ (อ้างอิง master_avatar.png)</h3>
+          <pre id="code-veo-presenter">Using reference image master_avatar.png for exact character likeness: Vertical 9:16 medium shot, 8 seconds. The warm Thai farmer Nai Kong Suk in a navy Mo Hom shirt walks slowly along a green earthen bank beside a shimmering freshwater prawn pond and Sang Mon bamboo grove in Saraburi, smiling naturally and gesturing warmly toward the pond in golden morning sunlight. Smooth gimbal movement, realistic natural facial motion, NO baked-in text.</pre>
+          <button class="btn-copy" onclick="copyText('code-veo-presenter', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Flow • Gemini Omni</span>
+            <span class="badge">แก้ไขฉากวิดีโอเดิม</span>
+          </div>
+          <h3>4) แปลงคลิปบ่อกุ้งตอนเช้า → บรรยากาศพระอาทิตย์ตกสีทอง + ลมพัดใบไผ่</h3>
+          <pre id="code-omni-sunset">Keep the exact camera movement, subject identity, and pond layout from the reference clip, but transform the lighting into a rich golden-amber Saraburi sunset with warm orange sky reflections on the water, gentle breeze swaying the Sang Mon bamboo leaves, cinematic documentary color grading, NO text overlays.</pre>
+          <button class="btn-copy" onclick="copyText('code-omni-sunset', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Labs • MusicFX</span>
+            <span class="badge">เพลงพื้นหลังลิขสิทธิ์สะอาด</span>
+          </div>
+          <h3>5) ทำเพลง BGM อบอุ่นไร้เสียงร้อง สำหรับคลิปสั้นกองสุข &amp; วิทยุ 90s</h3>
+          <pre id="code-labs-musicfx">Warm Thai countryside acoustic guitar and soft lo-fi Rhodes electric piano instrumental, gentle wooden percussion, relaxed sunrise farm vibe, calm inspiring atmosphere, 88 BPM, seamless loop, clean studio mix, NO vocals, suitable as background music under Thai voiceover.</pre>
+          <button class="btn-copy" onclick="copyText('code-labs-musicfx', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Labs • Whisk</span>
+            <span class="badge">ผสมหน้าจริง + 4 บทบาท</span>
+          </div>
+          <h3>6) ผสมอวตารหน้าจริงเป็นอีก 4 ร่าง (คนแรงงาน / เทรดเดอร์ / ดีเจ 90s / ข่าว)</h3>
+          <pre id="code-labs-whisk">Subject: upload master_avatar.png (exact facial likeness of Nai Kong Suk). Scene options: (A) Friendly Thai factory worker advisor holding labor welfare handbook in warm studio; (B) Calm Thai quant trader in dark navy jacket with clean gold chart monitor; (C) Warm 90s Thai FM radio DJ wearing vintage headphones in amber neon studio; (D) Trustworthy Thai news anchor at modern evening desk. Style: high-detail editorial portrait or 3D Pixar style.</pre>
+          <button class="btn-copy" onclick="copyText('code-labs-whisk', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+        <article class="prompt-card">
+          <div class="card-top">
+            <span class="tool-tag">Google Notebook (NotebookLM)</span>
+            <span class="badge">สั่งสร้างสคริปต์ + พอดแคสต์ไทย</span>
+          </div>
+          <h3>7) คำสั่งป้อนใน NotebookLM หลังเพิ่มแหล่งข้อมูล notebooklm_pack.html</h3>
+          <pre id="code-notebooklm-prompt">จากแหล่งข้อมูลโครงการกองสุขทั้งหมด ช่วยสร้าง 1) สคริปต์คลิปสั้นแนวตั้ง 45 วินาที ภาษาไทยเป็นกันเองในสไตล์ &#x27;นายกอง สุข&#x27; (เปิด 3 วินาทีแรกให้หยุดดู + เนื้อหาจริงเรื่องกองสุข 2 สระบุรีหรือสวัสดิการแรงงาน 2569 + ปิดท้ายชวนทักพูดคุยทาง LINE @val8437d เท่านั้น โดยเน้นแบ่งปันความรู้และไม่ใส่ตัวเลขค่าใช้จ่ายใดๆ) และ 2) สรุปประเด็นสำหรับจัดรายการพอดแคสต์ Audio Overview ภาษาไทย 3 นาที</pre>
+          <button class="btn-copy" onclick="copyText('code-notebooklm-prompt', this)">📋 คัดลอกพรอมต์นี้</button>
+        </article>
+        
+
+    <footer>นายกอง สุข • กองสุข 2 สระบุรี & ฟาร์มเห็ดคำกอง • ติดต่อสอบถามทาง LINE @val8437d เท่านั้น</footer>
+  </main>
+
+  <script>
+    async function copyText(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        const old = btn.textContent;
+        btn.textContent = "✅ คัดลอกแล้ว!";
+        setTimeout(() => btn.textContent = old, 1800);
+      } catch (e) {
+        alert("กรุณาเลือกคัดลอกข้อความด้วยตนเองครับ");
+      }
+    }
+  </script>
+</body>
+</html>
