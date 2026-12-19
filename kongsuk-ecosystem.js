@@ -311,18 +311,15 @@
 
       const grid = box.querySelector('.ks-eco-grid');
       picked.forEach(item => {
-        const hasUrl = Boolean((item.affiliate_url || '').trim());
-        const targetHref = hasUrl ? item.affiliate_url : 'https://line.me/R/ti/p/@val8437d';
+        const targetHref = 'https://line.me/R/ti/p/@val8437d';
         const isFarm = item.category === 'kongsuk_farm';
-        const btnLabel = isFarm
-          ? '🍄 สั่งตรงฟาร์ม (' + item.code + ')'
-          : (hasUrl ? '🛒 ดูพิกัด (' + item.code + ')' : '💬 ขอพิกัด ' + item.code + ' ทาง LINE');
+        const btnLabel = '💬 ติดต่อทาง LINE (' + item.code + ')';
 
         const card = document.createElement('div');
         card.className = 'ks-eco-card';
         card.innerHTML = `
           <div>
-            <span class="ks-eco-badge">${item.code} • ${item.price_range}</span>
+            <span class="ks-eco-badge">${item.code} • ติดต่อทาง LINE</span>
             <div class="ks-eco-name" style="margin-top:6px;">${item.product_name}</div>
           </div>
           <a class="ks-eco-cta ${isFarm ? 'is-farm' : ''}" href="${targetHref}" target="_blank" rel="noopener noreferrer">${btnLabel}</a>

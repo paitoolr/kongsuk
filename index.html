@@ -206,12 +206,12 @@
           card.className = 'prod';
           card.innerHTML = `
             <div>
-              <span class="prod-code">${it.code} • ${it.badge || ''}</span>
+              <span class="prod-code">${it.code} • ${it.badge || 'กองสุข'}</span>
               <div class="prod-name">${it.product_name}</div>
-              <div class="prod-price">ช่วงราคา: ${it.price_range}</div>
+              <div class="prod-price">สอบถามรายละเอียดเพิ่มเติมได้ทาง LINE</div>
             </div>
-            <a class="btn ${isFarm ? 'btn-green' : 'btn-gold'}" href="${href}" target="_blank" rel="noopener noreferrer">
-              ${isFarm ? '🍄 สั่งตรงจากฟาร์ม (LINE @val8437d)' : (hasUrl ? '🛒 ไปที่พิกัดสินค้า' : '💬 ทัก LINE ขอพิกัด ' + it.code)}
+            <a class="btn btn-green" href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener noreferrer">
+              💬 ติดต่อทาง LINE @val8437d (${it.code})
             </a>
           `;
           box.appendChild(card);

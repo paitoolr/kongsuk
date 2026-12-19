@@ -28,8 +28,8 @@
 <body>
   <main class="wrap">
     <div>
-      <h1>🛒 ร้านค้า นายกอง สุข &amp; พิกัดคัดพิเศษ</h1>
-      <p class="sub">คัดสรรเองทุกชิ้นโดย นายกอง สุข — สั่งเห็ดหลินจือส่งตรงจากฟาร์มคำกอง ซอฟต์แวร์ EA MT5 หรือกดดูพิกัดสินค้าเกษตร-สุขภาพ-เสริมดวง</p>
+      <h1>🛒 แค็ตตาล็อกกองสุข &amp; ข้อมูลแนะนำโดย นายกอง สุข</h1>
+      <p class="sub">ไม่มีการเรียกเก็บเงินบนหน้าเว็บ — สนใจเห็ดหลินจือฟาร์มคำกอง ซอฟต์แวร์ EA MT5 หรืออุปกรณ์เกษตร-โซลาร์ ติดต่อสอบถามโดยตรงทาง LINE @val8437d ได้เลยครับ</p>
     </div>
     <div class="filters" id="filters">
       <button class="chip active" data-cat="all" type="button">ทั้งหมด</button>
@@ -55,11 +55,11 @@
         const el = document.createElement('article');
         el.className = 'card';
         el.innerHTML = `
-          <div><span class="code">${it.code} • ${it.price_range}</span></div>
+          <div><span class="code">${it.code} • ติดต่อทาง LINE</span></div>
           <div class="title">${it.title}</div>
           <div class="desc">${it.product_name}</div>
-          <a class="btn ${isFarm ? 'btn-green' : 'btn-gold'}" href="${href}" target="_blank" rel="noopener noreferrer">
-            ${isFarm ? '🍄 สั่งตรงจากฟาร์มทาง LINE @val8437d' : (hasUrl ? '🛒 กดดูพิกัดสินค้า (' + it.code + ')' : '💬 ทัก LINE @val8437d พิมพ์ ' + it.code)}
+          <a class="btn btn-green" href="https://line.me/R/ti/p/@val8437d" target="_blank" rel="noopener noreferrer">
+            💬 ติดต่อสอบถามทาง LINE @val8437d (พิมพ์ ${it.code})
           </a>
         `;
         box.appendChild(el);
