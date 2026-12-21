@@ -1,0 +1,23 @@
+# Secrets & local environment files (NEVER commit)
+.env
+.env.*
+!.env.example
+.github_pages.env
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+
+# Python & Node artifacts
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# OS, backups & temp files
+.DS_Store
+Thumbs.db
+*.bak*
+*.log
+tmp/
+temp-frames/
